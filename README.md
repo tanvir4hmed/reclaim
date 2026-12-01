@@ -1,11 +1,24 @@
 # Re:Claim
 
-> *A Christmas shop that sells what the war left behind.*
+> *A Christmas shop that becomes your confession.*
 > Kiroween 2026 submission, **Costume Contest** category.
 
-Re:Claim opens as a cheerful Christmas shop, Reclaim & Co. Holiday Market. A small bat has got in. Catch it, and the same shop is revealed after a fictional war: every object belonged to someone, and every object answers back when you take it. At the end, a receipt shows the dark patterns the shop used on you, the same ones real shops use every holiday season.
+**Inspiration:**  
+Halloween folklore tells of candles lit to guide lost souls home. But war had taken their house, and no one remained to kindle its flame. Halloween passed. Christmas came. Still, they waited. Who will guide the way home?
 
-**Content note:** fictional war, blood, mild psychological horror, brief darkness effects. Nothing flashes more than three times per second. Reduced motion is supported.
+Re:Claim carries that unanswered plea into the glow of a Christmas storefront. Warmth spills across pre-loved treasures. Ribbons promise joy; cheerful offers invite you closer. Beyond the celebration stands a house ruined by war. Its belongings have found their way onto the shelves, each holding a memory of someone who once called it home. Take one, and its story unfolds.
+
+A countdown whispers that time is running out. "Only one left" turns a passing glance into a hurried choice. A little extra finds its way into your basket, and the shop always offers one more reason to stay. With every choice, its cheerful promises grow darker, drawing you closer to the souls behind the things you take.
+
+The visitor doesn't understand at first. They try to shop, to interact, and slowly the horror compounds. Then the camera turns to them, and the photo reveals: **they are the ghost.**
+
+At checkout, they pay with time, age or a memory. After accepting, the final ghost appears, the screen goes black, and in blood: **"Forgive me, Lord, for I have sinned."**
+
+The horror is not the ghosts. **The horror is that this is real, and we do it every year.**
+
+**Story and design philosophy:** [.kiro/specs/reclaim/STORY.md](.kiro/specs/reclaim/STORY.md)
+
+**Content note:** fictional war, blood, psychological horror, brief darkness effects. Nothing flashes more than three times per second. Reduced motion is supported.
 
 ## Links
 
@@ -30,6 +43,30 @@ Re:Claim opens as a cheerful Christmas shop, Reclaim & Co. Holiday Market. A sma
 
 ## What it does
 
+Re:Claim turns a familiar Christmas shop into an interactive haunting, where every object you take reveals something of the life behind it.
+
+It begins with shopping at Reclaim & Co. Holiday Market. You can search, filter, browse live 3D products, inspect them from different angles and collect them in a cart.
+
+Then a bat catches your attention.
+
+Catch it, and its wings cover the screen. The lights change. The objects decay. The same familiar storefront becomes a place where Christmas never quite ended.
+
+**Layers of discovery, layers of meaning.** The storefront opens into another world, and its objects reveal smaller worlds within it. As you move deeper, the distance between the haunting and your own life begins to close. What first appears strange gradually becomes familiar—and more unsettling.
+
+### The haunted objects
+
+**A house that remembers you.** The snow globe, television, mirror and family portrait share a familiar house and the same trapped soul, revealed through hands against glass, watching eyes and haunting faces.
+
+**The lives left behind.** The doll, the bear it holds and the little shoes carry traces of those who once called it home. Across the other objects, unexplained movements betray an unseen presence.
+
+**A search for a way out.** A letter, a watch, a sand timer, a typewriter and a telephone deepen the need to escape, to reach someone, to find help before time slips away.
+
+**The face in the photograph.** Finally, the camera turns towards you. As the photograph develops, it reveals your own face.
+
+**The price of leaving.** Checkout asks for time, age or a memory. Accepting the bargain brings the final apparition, a confession and the return of Christmas.
+
+### Features
+
 - **The Christmas shop:** search, categories, price filter, sort, grid and list view (all kept in the URL), a product view with a turnable live object, a cart drawer and a checkout.
 - **Live objects:** all 24 products are real-time 3D, built in code. When the shop turns, one shared decay shader burns, tears, rots, dusts and ages the same objects in place.
 - **The bat:** it hangs from the decorations and flies between perches. Over it the cursor becomes a reaching hand and the lights flicker. Catch it (click, Enter, or two taps) and it jerks round, lunges and covers the screen with its wings, and the shop turns in the dark.
@@ -49,11 +86,101 @@ Re:Claim opens as a cheerful Christmas shop, Reclaim & Co. Holiday Market. A sma
 - **Closing time, checkout and the ending:**
   - On the way to checkout, dust sheets fall, eyes open and a sheet ghost passes.
   - You pay with time, age or a memory.
-  - After Accept comes one tremor and one found-footage jump scare. Then, on black, "Forgive me, Lord, for I have sinned." is written in blood.
-  - The Christmas shop then returns with what you left behind, and a receipt lists the dark patterns it used.
+  - After Accept comes one tremor and one found-footage jump scare, then the final ghost appears. The screen goes black, and "Forgive me, Lord, for I have sinned." is written in blood. Then the shop returns with what you left behind.
+  - A receipt lists every dark pattern the shop used, with the final line: "We never sent this data anywhere. Real shops can."
 - **Echo:** the next visitor finds what the previous player left. No identifiers are stored.
 
-## Run it
+## How we built it
+
+The browser is the stage, and the products are its actors.
+
+**React and TypeScript** provide the storefront. **Three.js, React Three Fiber and drei** bring its objects to life: Christmas products and an additional haunted discovery.
+
+The models, surface textures, photographs and scenery are generated in code through geometry, shaders, Canvas 2D, inline SVG and CSS. A shared decay shader transforms the objects in place, preserving the connection between each Christmas object and its haunted counterpart.
+
+### Rendering pipeline
+
+A **pure story reducer** handles decisions and state. A separate **Director** controls timing, lighting and consequences. This separation lets us test the story's rules without waiting for animations.
+
+**Zustand** connects the state to the interface, **local storage** preserves a run, and **GSAP** coordinates the sequences.
+
+One shared WebGL canvas draws the shop's objects. A second context exists while the inspection dialog is open, allowing the product and its effects to appear correctly inside the browser's top layer.
+
+### Echo service
+
+The Echo service uses **Fastify and Node's built-in SQLite**. It stores an object, its condition and a timestamp without personal identifiers. Writes are validated and rate limited; a timeout and local fallback keep the story playable when the service is unavailable.
+
+### Deploy
+
+**Docker Compose** runs nginx and the API on AWS EC2. **GitHub Actions** checks the code before deployment, then uses GitHub OIDC and AWS Systems Manager to deploy with short-lived credentials.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system diagram.
+
+## How Kiro shaped the work
+
+Entirely built by Kiro, guided by prompts and creative direction.
+
+**Specs gave the story a structure.** We began in Kiro IDE with requirements, design and implementation tasks in `.kiro/specs/reclaim`. As the concept evolved, the specifications changed with it: the reveal trigger became a flying bat, and static product pictures became live objects.
+
+**Steering kept the decisions consistent.** Dedicated documents carried the story direction, code conventions, accessibility expectations and hackathon requirements across development rounds.
+
+**The agent helped turn feedback into visible changes.** We supplied written feedback and visual references. Built-in sub-agents developed groups of products from shared briefs, while the main agent integrated their work and reviewed the results.
+
+**Property-based testing challenged our assumptions.** A coverage check found that only 55 of 1,000 generated runs reached the haunted state. We redesigned the generator to exercise later phases. Other tests exposed a negative-zero persistence mismatch and an API validator that silently removed unknown fields instead of rejecting them.
+
+**Hooks capture repeatable checks.** Three hook configurations cover core property tests, asset-licence reminders and usage logging.
+
+The project used **Kiro IDE** and its built-in sub-agents. MCP, Kiro Powers, custom agents and a Kiro Crew app were not used.
+
+See [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) for the full development log.
+
+## Challenges
+
+**Keeping objects attached to their shelves.** A fixed WebGL canvas could lag behind the page during scrolling, making products appear to float away from their cards. Moving the canvas into the scrolling document kept the browser's movement and the rendered objects together.
+
+**Making the reveal visible.** Glass could hide ghost meshes. Materials could retain an outdated shader. A moving receiver or emerging photograph could escape its frame. Visual review led to corrected materials, reserved animation bounds and more deliberate timing.
+
+**Keeping the shop usable as it changes.** Keyboard-accessible DOM controls sit alongside the 3D rendering. Reduced-motion paths use fades or final states, while a no-WebGL fallback preserves the storefront interface. Further accessibility checks and device testing remain part of our next pass.
+
+## Accomplishments
+
+We built a story that draws visitors deeper through each layer of a familiar shop. Carefully chosen objects connect the haunting to memories of home, family and childhood, allowing visitors to feel the story through something of their own.
+
+**Layers of discovery, layers of meaning.** The storefront opens into another world, and its objects reveal smaller worlds within it. As visitors move deeper, the distance between the haunting and their own lives begins to close. What first appears strange gradually becomes familiar—and more unsettling.
+
+**A storyline carried by clues.** A recurring house, a familiar face, a bear seen in another object's arms. These connections let visitors piece the story together through observation and memory, giving each discovery meaning beyond its immediate reveal.
+
+**Emotions rooted in everyday life.** Home, childhood, family, words left unsaid and time slipping away are experiences visitors can recognise. We used those connections to move between nostalgia, grief, fear and hope, allowing the story to reach people through their own memories.
+
+**A carefully shaped emotional curve.** Quiet moments invite attention. Small disturbances create doubt. Recognition deepens the tension, while possible ways out offer brief hope. The journey builds towards a personal confrontation before finding release in forgiveness and the return of Christmas.
+
+Together, these layers give visitors room to discover, remember and feel, making their own curiosity part of what carries the story forward.
+
+## What we learned
+
+A browser can hold more than a page. Building live 3D objects and letting them respond to ordinary shopping actions expanded what we imagined a website could be. A familiar interface could become a place to explore, with objects that seem to notice and answer the visitor.
+
+**Detailed direction gives Kiro more to work with.** Explaining the intention, emotional context, references and expected behaviour helped Kiro connect the details and develop a fuller plan before building. Reviewing that interpretation early brought the implementation closer to what we had imagined.
+
+**Tests need to reach the story they protect.** Passing property tests meant little when most generated runs never reached the haunted state. Measuring coverage taught us to examine what our tests actually explored, rather than trusting a green result alone.
+
+**Visual work needs the same scrutiny.** An animation can run without errors and still reveal too little, move outside its frame or arrive at the wrong moment. Watching the result showed us whether the visitor could actually see and understand what the code intended.
+
+**Frontend design is a form of painting with attention.** Composition, movement, stillness and timing guide where people look and what they feel. A single movement, placed carefully in a familiar setting, can suggest an unseen presence. The visitor's imagination completes what the screen leaves unsaid.
+
+We learned that interaction can reach beyond the cursor. With the right context, a small response on a website can feel unexpectedly personal, turning something rendered in a browser into a moment of real unease.
+
+## What's next
+
+We want to develop Re:Claim into an embeddable interactive experience engine, allowing other websites to host memorable events around their own products.
+
+A store could choose an occasion, describe the feeling it wants to create and connect its product catalogue. The engine would build an experience around those products, bringing together visual transformations, interactions, story cues and carefully timed reveals.
+
+The proposed foundation is a client-side JavaScript SDK, added through a lightweight integration. It would render an experience layer alongside the existing website and connect to selected product and cart events through defined integration points, while preserving the store's core shopping flow.
+
+An optional MCP server could later let an AI assistant configure event themes, map products to interactions and prepare experiences for the site owner to preview and approve. The SDK would deliver the experience in the browser; MCP would support its creation and management.
+
+Our vision is to give stores a new way to celebrate: turning the products they already sell into experiences their visitors remember.
 
 ### With Docker
 
