@@ -1,49 +1,19 @@
 # Re:Claim
+### Where Halloween comes home for Christmas
 
-> *A Christmas shop that becomes your confession.*
 > Kiroween 2026 submission, **Costume Contest** category.
 
-**Overview**  
-Re:Claim turns a familiar Christmas shop into an interactive haunting, where every object you take reveals something of the life behind it.
+## Inspiration
 
-It begins with shopping at Reclaim & Co. Holiday Market. You can search, filter, browse live 3D products, inspect them from different angles and collect them in a cart.
+Halloween folklore tells of candles lit to guide lost souls home. But war had taken their house, and no one remained to kindle its flame. Halloween passed. Christmas came. Still, they waited. Who will guide the way home?
 
-Then a bat catches your attention.
+Re:Claim carries that unanswered plea into the glow of a Christmas storefront. Warmth spills across pre-loved treasures. Ribbons promise joy; cheerful offers invite you closer. Beyond the celebration stands a house ruined by war. Its belongings have found their way onto the shelves, each holding a memory of someone who once called it home. Take one, and its story unfolds.
 
-Catch it, and its wings cover the screen. The lights change. The objects decay. The same familiar storefront becomes a place where Christmas never quite ended.
-
-A house that remembers you. The snow globe, television, mirror and family portrait share a familiar house and the same trapped soul, revealed through hands against glass, watching eyes and haunting faces.
-The lives left behind. The doll, the bear it holds and the little shoes carry traces of those who once called it home. Across the other objects, unexplained movements betray an unseen presence.
-A search for a way out. A letter, a watch, a sand timer, a typewriter and a telephone deepen the need to escape, to reach someone, to find help before time slips away.
-The face in the photograph. Finally, the camera turns towards you. As the photograph develops, it reveals your own face.
-The price of leaving. Checkout asks for time, age or a memory. Accepting the bargain brings the final apparition, a confession and the return of Christmas.
-
-The intended audience includes people who enjoy interactive stories, and for shoppers, students and designers curious about how interfaces influence their choices. It is a designed experience, not a real payment service.
+A countdown whispers that time is running out. "Only one left" turns a passing glance into a hurried choice. A little extra finds its way into your basket, and the shop always offers one more reason to stay. With every choice, its cheerful promises grow darker, drawing you closer to the souls behind the things you take.
 
 **Story and design philosophy:** [.kiro/specs/reclaim/STORY.md](.kiro/specs/reclaim/STORY.md)
 
 **Content note:** fictional war, blood, psychological horror, brief darkness effects. Nothing flashes more than three times per second. Reduced motion is supported.
-
-## Links
-
-- Live app: _TBD_
-- Demo video (YouTube): _TBD_
-- Devpost: _TBD_
-
-## Documentation
-
-| Document | What it covers |
-| --- | --- |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture, visitor workflow and rendering diagrams |
-| [docs/TECH_STACK.md](docs/TECH_STACK.md) | Every technology and version, and how the frontend draws everything without image files |
-| [docs/SUBMISSION.md](docs/SUBMISSION.md) | Devpost text, testing instructions for judges, submission checklist |
-| [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) | How Kiro was used: specs, steering, hooks, property tests, agents |
-| [docs/KIROWEEN_RULES.md](docs/KIROWEEN_RULES.md) | Hackathon rules summary |
-| [docs/CREATIVE_DIRECTION.md](docs/CREATIVE_DIRECTION.md) | Story and visual direction |
-| [deploy/README.md](deploy/README.md) | AWS and GitHub setup for the automatic deploy |
-| [ASSETS.md](ASSETS.md) | Third-party assets (fonts) and their licences |
-
-![Re:Claim system architecture](docs/diagrams/architecture.svg)
 
 ## What it does
 
@@ -55,44 +25,19 @@ Then a bat catches your attention.
 
 Catch it, and its wings cover the screen. The lights change. The objects decay. The same familiar storefront becomes a place where Christmas never quite ended.
 
-**Layers of discovery, layers of meaning.** The storefront opens into another world, and its objects reveal smaller worlds within it. As you move deeper, the distance between the haunting and your own life begins to close. What first appears strange gradually becomes familiar—and more unsettling.
+- **A house that remembers you.** The snow globe, television, mirror and family portrait share a familiar house and the same trapped soul, revealed through hands against glass, watching eyes and haunting faces.
+- **The lives left behind.** The doll, the bear it holds and the little shoes carry traces of those who once called it home. Across the other objects, unexplained movements betray an unseen presence.
+- **A search for a way out.** A letter, a watch, a sand timer, a typewriter and a telephone deepen the need to escape, to reach someone, to find help before time slips away.
+- **The face in the photograph.** Finally, the camera turns towards you. As the photograph develops, it reveals your own face.
+- **The price of leaving.** Checkout asks for time, age or a memory. Accepting the bargain brings the final apparition, a confession and the return of Christmas.
 
-### The haunted objects
+The intended audience includes people who enjoy interactive stories, and for shoppers, students and designers curious about how interfaces influence their choices. It is a designed experience, not a real payment service.
 
-**A house that remembers you.** The snow globe, television, mirror and family portrait share a familiar house and the same trapped soul, revealed through hands against glass, watching eyes and haunting faces.
+## Links
 
-**The lives left behind.** The doll, the bear it holds and the little shoes carry traces of those who once called it home. Across the other objects, unexplained movements betray an unseen presence.
-
-**A search for a way out.** A letter, a watch, a sand timer, a typewriter and a telephone deepen the need to escape, to reach someone, to find help before time slips away.
-
-**The face in the photograph.** Finally, the camera turns towards you. As the photograph develops, it reveals your own face.
-
-**The price of leaving.** Checkout asks for time, age or a memory. Accepting the bargain brings the final apparition, a confession and the return of Christmas.
-
-### Features
-
-- **The Christmas shop:** search, categories, price filter, sort, grid and list view (all kept in the URL), a product view with a turnable live object, a cart drawer and a checkout.
-- **Live objects:** all 24 products are real-time 3D, built in code. When the shop turns, one shared decay shader burns, tears, rots, dusts and ages the same objects in place.
-- **The bat:** it hangs from the decorations and flies between perches. Over it the cursor becomes a reaching hand and the lights flicker. Catch it (click, Enter, or two taps) and it jerks round, lunges and covers the screen with its wings, and the shop turns in the dark.
-- **The haunted shop:** palette, copy, menu and logo change, but the layout does not. Bats fly in the dark with glowing eyes, and brownouts come and go. A severed hand crawls up. A scarecrow creaks in the hero, a werewolf howls on a far tower, and skeletons move in the graveyard under the shelves.
-- **Takes and consequences:** adding a product to the cart in the haunted shop is a Take. The object answers back inside its own picture:
-  - the shoes walk to the cart;
-  - the watch and the shop clock run backward;
-  - the doll's head snaps round to you;
-  - the letter opens on a photo;
-  - the typewriter types a confession;
-  - a face rises in the mirror;
-  - the phone's receiver lifts and bleeds;
-  - the candle goes out and its smoke shows a face;
-  - black hands press against the snow globe from inside;
-  - the camera turns to you and prints;
-  - and so on for every product.
-- **Closing time, checkout and the ending:**
-  - On the way to checkout, dust sheets fall, eyes open and a sheet ghost passes.
-  - You pay with time, age or a memory.
-  - After Accept comes one tremor and one found-footage jump scare, then the final ghost appears. The screen goes black, and "Forgive me, Lord, for I have sinned." is written in blood. Then the shop returns with what you left behind.
-  - A receipt lists every dark pattern the shop used, with the final line: "We never sent this data anywhere. Real shops can."
-- **Echo:** the next visitor finds what the previous player left. No identifiers are stored.
+- Live app: _TBD_
+- Demo video (YouTube): _TBD_
+- Devpost: _TBD_
 
 ## How we built it
 
@@ -102,23 +47,15 @@ The browser is the stage, and the products are its actors.
 
 The models, surface textures, photographs and scenery are generated in code through geometry, shaders, Canvas 2D, inline SVG and CSS. A shared decay shader transforms the objects in place, preserving the connection between each Christmas object and its haunted counterpart.
 
-### Rendering pipeline
-
-A **pure story reducer** handles decisions and state. A separate **Director** controls timing, lighting and consequences. This separation lets us test the story's rules without waiting for animations.
-
-**Zustand** connects the state to the interface, **local storage** preserves a run, and **GSAP** coordinates the sequences.
+A **pure story reducer** handles decisions and state. A separate **Director** controls timing, lighting and consequences. This separation lets us test the story's rules without waiting for animations. **Zustand** connects the state to the interface, **local storage** preserves a run, and **GSAP** coordinates the sequences.
 
 One shared WebGL canvas draws the shop's objects. A second context exists while the inspection dialog is open, allowing the product and its effects to appear correctly inside the browser's top layer.
 
-### Echo service
-
 The Echo service uses **Fastify and Node's built-in SQLite**. It stores an object, its condition and a timestamp without personal identifiers. Writes are validated and rate limited; a timeout and local fallback keep the story playable when the service is unavailable.
-
-### Deploy
 
 **Docker Compose** runs nginx and the API on AWS EC2. **GitHub Actions** checks the code before deployment, then uses GitHub OIDC and AWS Systems Manager to deploy with short-lived credentials.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system diagram.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/TECH_STACK.md](docs/TECH_STACK.md) for details.
 
 ## How Kiro shaped the work
 
@@ -186,6 +123,8 @@ An optional MCP server could later let an AI assistant configure event themes, m
 
 Our vision is to give stores a new way to celebrate: turning the products they already sell into experiences their visitors remember.
 
+## Run it
+
 ### With Docker
 
 ```sh
@@ -215,10 +154,6 @@ cd api && npm run typecheck && npm test                   # 7 API tests
 cd e2e && npm install && npx playwright install chromium && npm test   # desktop, 390 px phone, reduced motion
 ```
 
-## Deploy
-
-Every push to `main` is tested by GitHub Actions. If the tests pass, it is deployed to AWS EC2 through GitHub OIDC and AWS Systems Manager. No keys are stored and no SSH port is open. Setup: [deploy/README.md](deploy/README.md).
-
 ## Project layout
 
 | Path | What |
@@ -229,6 +164,21 @@ Every push to `main` is tested by GitHub Actions. If the tests pass, it is deplo
 | `.kiro/` | Kiro specs, steering and hooks used to build this project |
 | `docs/` | Architecture, tech stack, submission text, Kiro usage log, rules notes |
 | `deploy/` | EC2 deploy script and IAM policies |
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture, visitor workflow and rendering diagrams |
+| [docs/TECH_STACK.md](docs/TECH_STACK.md) | Every technology and version, and how the frontend draws everything without image files |
+| [docs/SUBMISSION.md](docs/SUBMISSION.md) | Devpost text, testing instructions for judges, submission checklist |
+| [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) | How Kiro was used: specs, steering, hooks, property tests, agents |
+| [docs/KIROWEEN_RULES.md](docs/KIROWEEN_RULES.md) | Hackathon rules summary |
+| [docs/CREATIVE_DIRECTION.md](docs/CREATIVE_DIRECTION.md) | Story and visual direction |
+| [deploy/README.md](deploy/README.md) | AWS and GitHub setup for the automatic deploy |
+| [ASSETS.md](ASSETS.md) | Third-party assets (fonts) and their licences |
+
+![Re:Claim system architecture](docs/diagrams/architecture.svg)
 
 ## Accessibility and privacy
 
@@ -276,6 +226,10 @@ Still open, tracked in [.kiro/specs/reclaim/tasks.md](.kiro/specs/reclaim/tasks.
 - opt-in sound
 - an uptime check until Jan 29, 2027
 - the demo video and the Devpost submission
+
+## Deploy
+
+Every push to `main` is tested by GitHub Actions. If the tests pass, it is deployed to AWS EC2 through GitHub OIDC and AWS Systems Manager. No keys are stored and no SSH port is open. Setup: [deploy/README.md](deploy/README.md).
 
 ## How Kiro was used
 
