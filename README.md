@@ -3,18 +3,22 @@
 > *A Christmas shop that becomes your confession.*
 > Kiroween 2026 submission, **Costume Contest** category.
 
-**Inspiration:**  
-Halloween folklore tells of candles lit to guide lost souls home. But war had taken their house, and no one remained to kindle its flame. Halloween passed. Christmas came. Still, they waited. Who will guide the way home?
+**Overview**  
+Re:Claim turns a familiar Christmas shop into an interactive haunting, where every object you take reveals something of the life behind it.
 
-Re:Claim carries that unanswered plea into the glow of a Christmas storefront. Warmth spills across pre-loved treasures. Ribbons promise joy; cheerful offers invite you closer. Beyond the celebration stands a house ruined by war. Its belongings have found their way onto the shelves, each holding a memory of someone who once called it home. Take one, and its story unfolds.
+It begins with shopping at Reclaim & Co. Holiday Market. You can search, filter, browse live 3D products, inspect them from different angles and collect them in a cart.
 
-A countdown whispers that time is running out. "Only one left" turns a passing glance into a hurried choice. A little extra finds its way into your basket, and the shop always offers one more reason to stay. With every choice, its cheerful promises grow darker, drawing you closer to the souls behind the things you take.
+Then a bat catches your attention.
 
-The visitor doesn't understand at first. They try to shop, to interact, and slowly the horror compounds. Then the camera turns to them, and the photo reveals: **they are the ghost.**
+Catch it, and its wings cover the screen. The lights change. The objects decay. The same familiar storefront becomes a place where Christmas never quite ended.
 
-At checkout, they pay with time, age or a memory. After accepting, the final ghost appears, the screen goes black, and in blood: **"Forgive me, Lord, for I have sinned."**
+A house that remembers you. The snow globe, television, mirror and family portrait share a familiar house and the same trapped soul, revealed through hands against glass, watching eyes and haunting faces.
+The lives left behind. The doll, the bear it holds and the little shoes carry traces of those who once called it home. Across the other objects, unexplained movements betray an unseen presence.
+A search for a way out. A letter, a watch, a sand timer, a typewriter and a telephone deepen the need to escape, to reach someone, to find help before time slips away.
+The face in the photograph. Finally, the camera turns towards you. As the photograph develops, it reveals your own face.
+The price of leaving. Checkout asks for time, age or a memory. Accepting the bargain brings the final apparition, a confession and the return of Christmas.
 
-The horror is not the ghosts. **The horror is that this is real, and we do it every year.**
+The intended audience includes people who enjoy interactive stories, and for shoppers, students and designers curious about how interfaces influence their choices. It is a designed experience, not a real payment service.
 
 **Story and design philosophy:** [.kiro/specs/reclaim/STORY.md](.kiro/specs/reclaim/STORY.md)
 
