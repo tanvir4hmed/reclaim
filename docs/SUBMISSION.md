@@ -1,114 +1,153 @@
-# Devpost submission draft
+# Devpost submission
 
-Text for the Kiroween 2026 Devpost form. Category: **Costume Contest**. Check every link before submitting (deadline: Dec 4, 2026, 2:00 PM PT).
+Ready-to-paste text for the Kiroween 2026 Devpost form, plus testing instructions for judges and a final checklist.
 
-## Links
+**Category:** Costume Contest · **Deadline:** Dec 4, 2026, 2:00 PM PT (Dec 5, 4:00 AM in Bangladesh) · **No edits after the deadline.**
 
-- Public repository: https://github.com/tanvir4hmed/reclaim
-- Live app: _add the deployed URL_
-- Demo video (YouTube, under 3 minutes): _add the URL_
+Check every link before submitting. The rules are summarised in [KIROWEEN_RULES.md](KIROWEEN_RULES.md).
+
+---
+
+## Project name
+
+Re:Claim
 
 ## Tagline
 
+Where Halloween comes home for Christmas.
+
+## Elevator pitch
+
 A Christmas shop that sells what the war left behind, and shows you the tricks it used to sell it.
+
+## Links
+
+| | |
+|---|---|
+| Public repository | <https://github.com/tanvir4hmed/reclaim> |
+| Live app | _add the deployed URL_ |
+| Demo video (YouTube, under 3 minutes) | _add the URL_ |
+
+---
 
 ## Inspiration
 
-Holiday shopping is where online stores use the most pressure: countdowns that never end, "only 1 left", add-ons that are already ticked, wording that shames you for saying no. We wanted people to feel those tricks rather than read about them. A haunted shop fits, because a dark pattern is a quiet kind of haunting: something in the page that wants more from you than it says.
+Halloween folklore tells of candles lit to guide lost souls home. But war had taken their house, and no one remained to kindle its flame. Halloween passed. Christmas came. Still, they waited. Who will guide the way home?
+
+Re:Claim carries that unanswered plea into the glow of a Christmas storefront. Warmth spills across pre-loved treasures. Ribbons promise joy; cheerful offers invite you closer. Beyond the celebration stands a house ruined by war. Its belongings have found their way onto the shelves, each holding a memory of someone who once called it home. Take one, and its story unfolds.
+
+Holiday shopping is also where online stores push hardest: countdowns that never end, "Only 1 left", add-ons that are already ticked, wording that shames you for saying no. A dark pattern is a quiet kind of haunting, something in the page that wants more from you than it says. We wanted people to *feel* those tricks rather than read about them, so the shop's cheerful pressure grows darker with every choice, until it brings you face to face with the souls behind the things you take.
 
 ## What it does
 
-Re:Claim opens as Reclaim & Co. Holiday Market, a real-feeling Christmas store with search, filters, live 3D products, a cart and a checkout. A small bat has got in. Catch it and the same shop turns, in the dark, into the shop after a fictional war. The layout stays exactly the same, but every object shows whom it belonged to.
+Re:Claim turns a familiar Christmas shop into an interactive haunting, where every object you take reveals something of the life behind it.
 
-- Each of the 24 products is a real-time 3D object drawn in code. After the Reveal one shared shader burns, rots, dusts and tears them in place.
-- Taking an object (Add to cart) makes it answer back inside its own picture. The watch runs backward, the doll turns her head to you, the candle's smoke shows a face, the shoes walk to the cart.
-- Checkout asks you to pay with time, age or a memory. After Accept comes one earned jump scare, and then a confession written in blood: "Forgive me, Lord, for I have sinned."
-- The Christmas shop returns, and a receipt lists every dark pattern the shop used on you and where it used it.
-- An anonymous Echo means the next visitor finds what you left behind.
+It begins with shopping at **Reclaim & Co. Holiday Market**. You can search, filter, browse 24 live 3D products, turn them to see every angle and collect them in a cart.
 
-**Who it is for:** online shoppers, students and designers learning about deceptive design. It is also for anyone who wants a short, memorable story about taking things that were never just things.
+Then a bat catches your attention. Catch it, and its wings cover the screen. The lights change and the objects decay. The same storefront becomes a place where Christmas never quite ended. The layout stays exactly the same, so you can point at any haunted object and name what it used to be.
+
+- **A house that remembers you.** The snow globe, television, mirror and family portrait share one house and one trapped soul, revealed through hands against glass, watching eyes and haunting faces.
+- **The lives left behind.** The doll, the bear she holds and the little shoes carry traces of those who once called it home. Across the other shelves, unexplained movements betray an unseen presence.
+- **A search for a way out.** A letter, a watch, an hourglass, a typewriter and a telephone deepen the need to escape, to reach someone, to find help before time runs out.
+- **The face in the photograph.** Finally, the camera turns towards you, flashes once and prints *her* photograph, captioned "you, tonight".
+- **The price of leaving.** Checkout asks you to pay with time, age or a memory. Accepting brings the one earned jump scare, a confession written in blood and the return of Christmas.
+- **The receipt.** When the shop returns, a receipt names every dark pattern it used on you and where: the fake countdown, false scarcity, the pre-checked add-on, confirmshaming, the item sneaked into your basket and more.
+- **The Echo.** The object you leave behind is passed anonymously to the next visitor.
+
+**Who it is for:** people who enjoy interactive stories, and shoppers, students and designers curious about how interfaces influence their choices. It is a designed experience, not a real payment service.
 
 ## How we built it
 
-- **Frontend:**
-  - React 19 and TypeScript on Vite 8.
-  - three.js with React Three Fiber and drei for 3D, zustand for state, GSAP for timing.
-  - There are no image files at all. Every model, texture, "photo", backdrop and effect is generated by code at runtime in one of four ways: DOM and CSS, inline SVG, Canvas 2D or WebGL2.
-  - One shared WebGL canvas draws all shop objects into their card boxes. A second canvas lives inside the product view's native `<dialog>`.
-- **Story:**
-  - A pure reducer holds the story, so it can be property-tested with fast-check.
-  - A Director runs the timed sequences and keeps one anomaly on screen at a time.
-- **Backend:**
-  - The Echo service runs on Fastify with Node's built-in `node:sqlite`.
-  - Values come from fixed allowlists, writes are rate limited, and it stores no IPs, user agents or identifiers.
-- **Delivery:**
-  - The app runs in Docker Compose (nginx and the API) on AWS EC2.
-  - GitHub Actions tests every push and deploys through OIDC and AWS Systems Manager, so no keys are stored and no SSH port is open.
+*The browser is the stage, and the products are its actors.*
+
+- **Frontend:** React 19 and TypeScript on Vite 8. three.js with React Three Fiber and drei brings the objects to life. zustand holds state, local storage preserves a run, and GSAP coordinates the sequences.
+- **Everything is drawn in code.** The app ships no image, model or audio files. Every model, texture, "photo" and backdrop is generated at runtime with geometry, shaders, Canvas 2D, inline SVG and CSS. A shared decay shader transforms every object in place, preserving the link between each Christmas object and its haunted self.
+- **Story and timing are separate.** A pure story reducer handles decisions and state. A separate Director controls timing, lighting and consequences. This lets us property-test the story's rules without waiting for animations.
+- **Rendering:** one shared WebGL canvas draws all the shop's objects. A second context exists only while the inspection dialog is open, so the product and its effects appear correctly inside the browser's top layer.
+- **The Echo service** runs on Fastify with Node's built-in SQLite. It stores an object, its condition and a timestamp, with no personal identifiers. Writes are validated against allowlists and rate limited; a timeout and local fallback keep the story playable if the service is down.
+- **Delivery:** Docker Compose runs nginx and the API on AWS EC2. GitHub Actions tests every push, then deploys with GitHub OIDC and AWS Systems Manager, using short-lived credentials. No keys are stored and no SSH port is open.
 
 Details: [TECH_STACK.md](TECH_STACK.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## How we used Kiro
 
-The full log is in [KIRO_USAGE.md](KIRO_USAGE.md). In short:
+Re:Claim was built entirely with Kiro IDE, guided by our prompts and creative direction. The full write-up is in [KIRO_USAGE.md](KIRO_USAGE.md).
 
-- **Specs:**
-  - `.kiro/specs/reclaim` holds the requirements (EARS-style acceptance criteria), the design and the tasks, written before any code.
-  - The spec was revised three times as the concept changed. The hiding ghost became the Day bat, and photos became live 3D objects.
-- **Steering:** three always-on files keep every change inside the hackathon rules, the design direction and the code conventions.
-  - Examples: one layout for both states, an effect only with a reason, reduced-motion alternatives, no unrequested changes.
-- **Hooks:** they run the property tests when core files are saved, ask for a licence entry when an asset is added, and prompt this usage log.
-- **Property-based testing:**
-  - A coverage test showed that only 55 of 1000 random runs ever reached the haunted state, so the generator was rewritten.
-  - A `-0` rotation broke the save/load round trip, and the reducer now normalises it.
-  - Fastify was silently stripping unknown fields, and they are now rejected.
-- **Agent and sub-agents:**
-  - The IDE agent built and reviewed the work in rounds from Tanvir's feedback and reference images. It checked its own work with Playwright screenshots and frame-by-frame measurements.
-  - Sub-agents built several products in parallel from a shared written brief.
+- **Spec-driven development.** We began with requirements (EARS-style acceptance criteria), a design and implementation tasks in `.kiro/specs/reclaim`, before any code. As the concept evolved, the specs changed with it: the reveal trigger became a flying bat, and static product pictures became live 3D objects. A quality gate made us approve the first live object before the pipeline was used for the rest.
+- **Steering docs.** Three always-on files carried the hackathon rules, the design direction and the code conventions across every development round: one layout for both states, an effect only with a reason, reduced-motion alternatives, no unrequested changes.
+- **Property-based testing.** A coverage check found that only 55 of 1,000 generated runs reached the haunted state, so we redesigned the generator to exercise later phases. Other properties exposed a `-0` persistence mismatch and an API validator that silently removed unknown fields instead of rejecting them.
+- **Agent hooks.** Three hooks: one runs the core property tests when story files are saved, one asks for a licence entry when an asset is added, and one prompts a usage-log entry after each spec task.
+- **Agent and sub-agents.** We supplied written feedback and visual references round by round. The agent checked its own work with Playwright screenshots and frame-by-frame measurements. Built-in sub-agents built groups of products in parallel from a shared brief, while the main agent integrated and reviewed their work.
+- **Not used:** MCP, Kiro powers, custom agents and Kiro Crew.
 
-## Challenges
+## Challenges we ran into
 
-- **Scroll lag:** a fixed WebGL canvas lags behind the page during scrolling. We replaced it with a canvas strip that scrolls with the document.
-- **The `<dialog>` top layer:** a native `<dialog>` sits above every z-index. Effects inside the product view needed a portal, and the inspection needed its own WebGL context.
-- **Haunted but readable:** the effects had to stay usable. Both palettes pass WCAG AA, effects flash no more than three times per second, every effect has a reduced-motion version, and every 3D object has a keyboard-reachable DOM control.
+- **Keeping objects attached to their shelves.** A fixed WebGL canvas lagged behind the page while scrolling, so products seemed to float away from their cards. Moving the canvas into the scrolling document kept the browser's movement and the rendered objects in sync.
+- **Making the reveal visible.** Glass hid ghost meshes. Materials kept an outdated shader. A lifted receiver or an emerging photograph escaped its frame. Visual review led to corrected materials, reserved animation bounds and more deliberate timing.
+- **The browser's top layer.** A native `<dialog>` sits above every z-index, so effects inside the product view needed a portal, and the inspection needed its own WebGL context.
+- **Haunted but usable.** Both palettes pass WCAG AA, effects never flash more than three times per second, every effect has a reduced-motion version, and every 3D object has a keyboard-reachable DOM control.
 
-## Accomplishments
+## Accomplishments that we're proud of
 
-- **One shop, two states:** every haunted object can be traced back to its Christmas self.
-- **Code-only visuals:** 24 products and the whole haunted world with no image files.
-- **Tests:** 62 web unit and property tests, 7 API tests, and end-to-end tests on desktop, phone and reduced motion.
+- **Layers of discovery.** The storefront opens into another world, and its objects reveal smaller worlds within it. As visitors move deeper, the distance between the haunting and their own lives begins to close.
+- **A storyline carried by clues.** A recurring house, a familiar face, a bear seen in another object's arms. Visitors piece the story together through observation and memory.
+- **A carefully shaped emotional curve.** Quiet moments invite attention, small disturbances create doubt, and possible ways out offer brief hope, before a personal confrontation and release in the return of Christmas.
+- **One shop, two states, all in code.** 24 live 3D products and a whole haunted world, with no image files, and every haunted object traceable to its Christmas self.
+- **Tested end to end.** 62 web unit and property tests, 7 API tests and a Playwright suite run on desktop, a 390 px phone and reduced motion.
 
 ## What we learned
 
-- A passing property test proves little until you measure what the generator actually reaches.
-- Screenshots reviewed by the agent caught problems that code review could not.
+- **A browser can hold more than a page.** Live 3D objects that respond to ordinary shopping actions turned a familiar interface into a place to explore.
+- **Detailed direction gives Kiro more to work with.** Explaining intention, emotional context, references and expected behaviour helped Kiro plan more fully before building.
+- **Tests need to reach the story they protect.** Passing property tests meant little until we measured what the generator actually reached.
+- **Visual work needs the same scrutiny.** An animation can run without errors and still reveal too little, leave its frame or arrive at the wrong moment. Screenshots reviewed by the agent caught what code review could not.
+- **Frontend design is painting with attention.** A single movement, placed carefully in a familiar setting, can suggest an unseen presence. The visitor's imagination completes the rest.
 
-## What's next
+## What's next for Re:Claim
 
-Sound (opt-in), a storage-room descent behind "Load more", more products, and a performance pass on mid-range phones.
+In the short term: opt-in sound, the storage descent behind "Load more", more products and a performance pass on mid-range phones.
+
+Beyond that, we want to develop Re:Claim into an **embeddable interactive experience engine**. A store could choose an occasion, describe the feeling it wants and connect its product catalogue; the engine would build an experience around those products. A client-side JavaScript SDK would deliver it alongside the existing site without touching the core shopping flow, and an optional MCP server could let an AI assistant configure themes for the site owner to preview and approve.
 
 ## Built with
 
-TypeScript, React, Vite, three.js, React Three Fiber, drei, zustand, GSAP, Fastify, SQLite (`node:sqlite`), Vitest, fast-check, Playwright, Docker, nginx, AWS EC2, AWS Systems Manager, GitHub Actions, Kiro.
+TypeScript, React, Vite, three.js, React Three Fiber, drei, zustand, GSAP, Fastify, SQLite (`node:sqlite`), Vitest, fast-check, Playwright, Docker, nginx, AWS EC2, AWS Systems Manager, GitHub Actions, Kiro
+
+---
 
 ## Testing instructions for judges
 
-1. Open the live app on a desktop browser with WebGL2 (any current Chrome, Edge, Firefox or Safari). It also works on a phone.
-2. Browse the Christmas shop. Open a product to turn its 3D object.
-3. Find the bat hanging from the decorations. Click it, press Enter on it, or tap it twice.
-4. In the haunted shop, add a few products to the cart, on their cards or in the product view, and watch each one answer back.
-5. Open the cart, go to checkout, choose a payment, tick the agreement and Accept.
+No account or login is needed.
+
+1. Open the live app in a desktop browser with WebGL2 (any current Chrome, Edge, Firefox or Safari). It also works on a phone.
+2. Browse the Christmas shop. Open a product and drag to turn its 3D object.
+3. Find the bat flying around the decorations. Click it, press Enter on it, or tap it twice.
+4. In the haunted shop, add a few products to the cart, from their cards or from the product view, and watch each one answer back.
+5. Open the cart, go to checkout, choose a payment, tick the agreement and press Accept.
 6. After the ending, open the receipt to see the dark patterns the shop used.
 
-No account or login is needed. To start again, clear the site's storage (the story is saved in `localStorage`). The content includes a fictional war, blood, mild psychological horror and brief darkness. Nothing flashes more than three times per second, and reduced motion is supported.
+**To start again**, clear the site's storage; the story is saved in `localStorage`. **Without WebGL2**, or with `?nogl` in the URL, the shop still works and shows each product's name in place of its 3D object.
+
+**Content note:** fictional war, blood, psychological horror and brief darkness. Nothing flashes more than three times per second, and reduced motion is supported.
+
+---
 
 ## Submission checklist
 
-- [ ] Category: Costume Contest
-- [x] Public GitHub repo with source, instructions and an MIT `LICENSE` at the root
-- [x] `/.kiro` with specs, hooks and steering, not ignored in `.gitignore`
-- [ ] Live app URL, free and open until Jan 29, 2027
-- [ ] Demo video under 3 minutes on YouTube, with no copyrighted music
+### Repository
+- [x] Public GitHub repository with all source, assets and run instructions
+- [x] MIT `LICENSE` at the root, detected in the repo's About section
+- [x] `/.kiro` with specs, hooks and steering at the root, not in `.gitignore`
 - [x] Third-party assets listed in `ASSETS.md`; libraries and services listed in the README
-- [x] `.env.example` with placeholder values; no secrets in the repo
-- [ ] Kiro write-up pasted from `docs/KIRO_USAGE.md`
+- [x] `.env.example` with placeholder values; no secrets in the repository
+- [x] Pre-existing code disclosed (none beyond open-source libraries)
 - [x] Everything in English
+
+### Devpost form
+- [ ] Category: **Costume Contest**
+- [ ] Live app URL, free and open until **Jan 29, 2027**
+- [ ] Demo video: under 3 minutes, public on YouTube, shows the app running, no copyrighted music
+- [ ] Text above pasted into the form, with the live URL and video links filled in
+- [ ] Kiro write-up pasted from `docs/KIRO_USAGE.md`
+- [ ] Optional bonus posts: Bonus Blog and Social Blitz (`#KiroweenHackathon26`), with their URLs
+- [ ] Submitted before **Dec 4, 2026, 2:00 PM PT**
