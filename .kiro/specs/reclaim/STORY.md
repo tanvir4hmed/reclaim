@@ -1,166 +1,186 @@
-# Re:Claim – The Story
+# Re:Claim: the story
 
-> *A Christmas shop that becomes your confession.*
+> *Where Halloween comes home for Christmas.*
 
-## The Setup: Folklord vs Saint Nicholas
+This is the story behind Re:Claim and the design thinking that shapes it. It describes the experience as it exists in the build. Requirement numbers live in [requirements.md](requirements.md) and the creative brief lives in [docs/CREATIVE_DIRECTION.md](../../../docs/CREATIVE_DIRECTION.md).
 
-Re:Claim opens as **Reclaim & Co. Holiday Market**, a perfect Christmas shop. Too perfect. Every review is 5 stars. Every item shows "Only 1 left". The uncanny valley is intentional.
+- [Prologue: a candle for the lost](#prologue-a-candle-for-the-lost)
+- [Act I: the shop](#act-i-the-shop)
+- [Act II: the bat](#act-ii-the-bat)
+- [Act III: what the objects remember](#act-iii-what-the-objects-remember)
+- [Act IV: closing time](#act-iv-closing-time)
+- [Epilogue: Christmas again](#epilogue-christmas-again)
+- [Who is she?](#who-is-she)
+- [Design philosophy](#design-philosophy)
+- [Why it belongs in the Costume Contest](#why-it-belongs-in-the-costume-contest)
 
-Behind this cheerful facade lies a war between **Folklord (Halloween)** and **Saint Nicholas (Christmas)**. Halloween has taken over. The hero section's background shows a world on fire: a burned city, a ruined Ferris wheel still turning, smoke rising from rubble, and an XMAS sign crossed out to read HALLOWEEN. This is a war zone frozen in time.
+---
 
-A small bat—Folklord's messenger—flies around the decorations.
+## Prologue: a candle for the lost
 
-## The Curse: Catching the Bat
+Halloween folklore tells of candles lit in windows to guide lost souls home.
 
-The visitor tries to catch the bat. The moment they do, **they are cursed**.
+But war had taken their house, and no one remained to light the candle. Halloween passed. Christmas came. Still, they waited.
 
-The shop doesn't change its layout. The same DOM, the same grid, the same cart. Only the lighting shifts, the palette decays, and the objects reveal what they truly are: belongings left behind after the war. Christmas has lost. Halloween reigns.
+Their belongings did not wait. They found their way onto the shelves of a cheerful holiday shop, each one still holding a memory of someone who once called that house home.
 
-The visitor is no longer shopping. They are **trapped in the cursed world**, wandering through the remnants.
+Who will guide them home?
 
-## The Products: One Ghost, One Story
+---
 
-Every product tells a piece of the same story. The visitor doesn't understand at first. They try to shop, to interact, and slowly the horror compounds:
+## Act I: the shop
 
-### The Globe and the TV
-- **Snow globe:** inside, a miniature ruined house. Black hands press against the glass from within, trying to escape.
-- **Television:** when inspected, it shows static, then the same ruined area—the same house, the same ghost hands, the same location as the hero background and the globe. The camera pulls back. Someone is broadcasting from inside that world.
+The visitor arrives at **Reclaim & Co. Holiday Market**. It is warm and bright, full of pre-loved treasures wrapped in ribbon, and it works like any real online store: search, filters, live 3D products to turn in the hand, a cart and a checkout.
 
-The globe, the TV, and the hero scene **are the same place**. The visitor is there.
+It is also a little *too* perfect. Every rating is five stars. Every badge says "Only 1 left". A countdown insists the sale is about to end. A luxury gift wrap is already ticked at checkout. Declining an offer means clicking "No, I'll spend Christmas alone".
 
-### The Mirror and the Faces
-- **Mirror:** a figure stands with their back turned. The reflection is delayed. In moments of darkness, the figure's head turns. A face rises from the glass.
-- **Instant camera:** when taken, it turns to the visitor, flashes, and prints a Polaroid. The photo develops slowly. It shows **you**. And behind you, **she** is standing. The timestamp reads: **"U TONIGHT"**.
+Nothing here is supernatural yet. These are the ordinary tricks of holiday shopping, and the visitor has seen them a hundred times. That familiarity is the point.
 
-The ghost the visitor kept seeing—in the globe, on the TV, in the mirror—is revealed. But who is cursed? Who is the ghost?
+---
 
-### The Letter and the Missing Person
-- **Letter (unopened):** the envelope is addressed to someone. When opened, a photo falls out: a woman's face, haunting and direct. The message reads: **"REMEMBER ME?"**
+## Act II: the bat
 
-The visitor has never seen her. Or have they? The photo frame on the shelf is missing one person. That gap—where she stood—grows wider as more items are taken.
+A small bat has got into the shop. It flits between the decorations and hangs from the edges of the shelves. When the pointer passes over it, the cursor becomes a reaching skeletal hand.
 
-### The Doll and the Bear
-- **Porcelain doll:** holds a small teddy bear. After it's taken, the doll's head snaps round to stare. Later, when the **teddy bear** itself is taken, an invisible sword slashes its throat. Its head rolls off. The doll's bear was already destroyed. The visitor is seeing **how it happened**.
+Catch it with a click, Enter, or two taps. Its head jerks round. It launches itself at the screen and its wings close over everything.
 
-### The Pocket Watch and Time
-- **Pocket watch:** after it's taken, the hands run backward. The shop's clock reverses with it. Time is unwinding. The visitor is not moving forward—they are sinking into the past, into the moment the curse began.
+**In that darkness, the Reveal happens.**
 
-### The Phone and the Call for Help
-- **Rotary telephone:** it rings. The handset lifts by itself, bleeds from the receiver. Someone tried to call for help. No one answered. The visitor hears only silence and blood.
+When the wings pull away, the layout is exactly the same: the same pages, grid and cart. But the light has changed. The cream and red of Christmas have turned to midnight and dried blood. The objects have aged in place: burned, rotted, dusty and torn. Behind the hero, a ruined city burns under a red moon, a broken Ferris wheel still turns, and a sign that once said XMAS now reads HALLOWEEN.
 
-### The Typewriter and the Plea
-- **Typewriter:** keys press on their own. Words appear: **"HELP ME"**. Then: **"WAIT—"**. Then the visitor realizes: *is the message from them?* Are they the one who is lost, cursed, locked in this place after catching the bat?
+The menu has new words too. Gifts become *Belongings*, Toys become *Children's*, Sweets become *Leftovers*, Letters become *Unsent* and Keepsakes become *Unclaimed*.
 
-### The Tin Soldier and Destruction
-- **Tin soldier (removed, but the concept remains in other items):** the visitor tries to take something to eat or use. It crumbles. It attacks. A skeleton hand crawls out of broken toys. Everything the visitor touches is destroyed or turns against them. They cannot consume, only decay.
+The visitor is no longer shopping. They are walking through what the war left behind, and adding an item to the cart is now a **Take**.
 
-### The Unopened Gift and Weight
-- **Unopened gift:** "To: Dad." The sender's name is burned away. When added to the cart, the cart icon **sags**. The drawer opens tilted. What the visitor carries is not gifts—it is **guilt**, and it grows heavier with every take.
+---
 
-### The Genie and False Escape
-- **Snow globe (alternative reading):** a genie-like shadow moves inside. The visitor might think: a wish, a way out. But when taken, the shadow does not grant freedom. It is another prisoner, another ghost, warning them: **there is no escape**.
+## Act III: what the objects remember
 
-### The Advent Calendar and the Doors
-- **Advent calendar:** 24 little doors. By day, chocolate. After the reveal, each door is a date. Inside, tiny lit rooms with people. Door 25 is marked with Saint Nicholas's crossed-out name. It opens from the inside. Something is coming out.
+Every Take makes the object answer back, inside its own picture. Together, the objects tell one story in four movements.
 
-### The Camera's Revelation
-The visitor wanders, confused, frightened, trying to make sense of the objects. Each one shows a ghost, a location, a plea, a death. **Who is the ghost?**
+### A house that remembers you
 
-Then they inspect the **instant camera**. It flashes. The print develops.
+The same house and the same trapped soul appear again and again, until the visitor realises they keep looking at one place.
 
-It is a selfie. **The visitor is the ghost.** The photo shows them, standing in the ruined shop, and behind them, **she** is there, the woman from the letter, the face in the mirror.
+- **Snow globe.** A little house sits inside. Take it, and two hands slam flat against the glass from inside, drag, vanish and slam again.
+- **Television.** By day it shows a warm home. After the Reveal it shows the same house, cold, under static. Take it, and a hard cut shows a woman right against the glass, her hand pressed flat from the other side.
+- **Mirror.** A woman's shadow stands with her back turned. In the dark she comes forward: no face, just two pale glints where eyes should be.
+- **Family portrait.** A family, with a gap where someone used to stand. Take it, and *she* stands in the middle of them, in the missing place.
 
-The timestamp: **"U TONIGHT"**.
+### The lives left behind
 
-The visitor is not haunted. **They are the haunting.** They were cursed the moment they caught the bat. They are no longer in the living world. This shop, this war zone, this Halloween-conquered Christmas—**this is where they are trapped forever**.
+- **Porcelain doll.** She sits holding a small teddy bear. Take her, and her head jerks, the porcelain cracks, and blood runs from her eyes.
+- **Teddy bear.** The same bear the doll holds. Take it, and a single sword stroke cuts across the window. The head drops and rolls, still looking at you.
+- **First-steps shoes.** A child's lace-up boots. Take them, and blood wells out from under both soles, and small footprints walk across the shop.
+- **Rocking chair.** It keeps rocking, and its cushions dent under someone who is not there.
+- **A child's drawing.** This one never appears by day; it surfaces only in the haunted shop. Take it, and crayon scrawls a stick family across the screen, and then draws you in last, in red.
 
-## The Checkout: No Escape
+### A search for a way out
 
-The visitor tries to leave. The shop goes dark. Eyes open in the shelves. Dust sheets fall. A ghost made of cloth drifts past.
+These objects are about reaching someone, sending word, or running out of time.
 
-Checkout offers three payments: **time, age, or a memory**. There is no other way out.
+- **Unsent letter.** The seal breaks, the flap swings open and the letter rises with her old photograph pinned across it. Underneath, in blood: **"REMEMBER ME?"**
+- **Pocket watch.** It keeps the visitor's own time, until it is taken. Then its hands whip round and run backward.
+- **Hourglass.** The sand stops, then runs back *up*. A small skull, buried in the bottom all along, surfaces from the sand.
+- **Typewriter.** In the haunted shop it types a confession dated tomorrow. Take it, and it stops dead. With no key moving, words seep into the paper in blood.
+- **Rotary telephone.** It rings and rattles in its cradle. Take it, and the handset rises to an ear that is not there, and blood wells out of the earpiece.
 
-The visitor accepts.
+### Everything else is listening
 
-A tremor. Silence. Then: **"Your order has been accepted."**
+The rest of the shelves have their own small horrors. The **candle** goes out and its smoke rises into a screaming face, leaving the room dark around it. The **music box** bursts open with skulls on springs, and one flies straight at the screen. Each **truffle** in the box sinks into its cup and a small skull rises in its place. The **gift** "To: Dad" blows its lid, and a bat that was shut inside bursts out. The **nutcracker's** jaw drops on a mouth of human teeth. The **sleigh's** reindeer, bone now, turns its skull to look at you, and a bony hand pushes out of the sack. The **wishing lamp** releases a ghost. The **advent calendar** strikes today's date through with a red cross, and "Saint Nicholas" is written in blood beneath it.
 
-## The Climax: The Ghost Appears
+### The face in the photograph
 
-The final ghost—the woman, the one from the letter, the camera, the mirror—**appears in full form**. Close. Huge. The screen shakes. She is not attacking. She is **showing the visitor who they have become**.
+Last, the **instant camera**. Whatever way it is facing, it turns to look at you. Its iris opens and it flashes once. A print slides out and slowly develops.
 
-The screen goes black.
+It is her photograph: the same woman from the letter, the television, the mirror and the portrait. Written beneath her: **"you, tonight"**.
 
-## The Confession
+---
 
-In blood, word by word, each one bleeding a trail down the screen:
+## Act IV: closing time
+
+When the visitor heads for checkout, the shop decides it is closing. The power fails, light by light, and in the dark a sheet ghost rises: close, silent, lifting its hem.
+
+**Checkout** asks for a different kind of payment: **time**, **age** or **a memory**.
+
+| Pay with | Options |
+|---|---|
+| Time | One hour every night · Every Christmas morning · The last minute of each year |
+| Age | One year · Seven years · The age you were happiest |
+| A memory | Your first snow · A voice you no longer hear · The way home |
+
+The visitor ticks the agreement and accepts.
+
+One tremor. Then the only jump scare in the whole experience: the shop's last resident comes for the visitor who just "bought" her things. It is earned, and it happens once.
+
+Then black. Word by word, in blood:
 
 > **"Forgive me, Lord, for I have sinned."**
 
-The visitor confesses. Not to a crime. To their complicity. To every dark pattern, every manipulative nudge, every "Only 1 left", every fake urgency that made them reach for the bat in the first place.
+---
 
-## The Return
+## Epilogue: Christmas again
 
-The black screen lifts.
+The black lifts. The Christmas shop returns, bright and cheerful, and the bat is perched in the hero again, beside the object the last visitor left behind.
 
-The Christmas shop returns. Bright. Cheerful. Innocent.
+A **receipt** is waiting. It does not list products. It lists every dark pattern the shop used, and exactly where it used it:
 
-But the cart is still full. The items the visitor took—**they remain**. Proof that the journey happened.
+| Pattern | Where the shop used it |
+|---|---|
+| Fake countdown | The "Sale ends in" bar at the top of every page |
+| False scarcity | "Only 1 left" badges on cards and product pages |
+| Anchored discounts | Starburst badges and struck-through prices |
+| Pre-checked add-on | Luxury gift wrap at checkout |
+| Confirmshaming | "No, I'll spend Christmas alone" |
+| Sneak into basket | The item that appeared in the cart after the lights changed |
+| Social-proof pressure | "9 people have this in their basket" |
+| Tab-away nagging | "Your cart misses you" in the browser tab |
+| Exit-intent plea | The discount that appeared as the pointer moved to leave |
 
-A receipt prints. It does not list products. It lists **every dark pattern the shop used**:
-- Scarcity: "Only 1 left"
-- Urgency: countdown timers
-- Social proof: "14 people are viewing this" → "1 person is standing behind you"
-- Confirmshaming: "Leave her here?" when removing the snuck-in item
-- Sunk cost: the cart that grew too heavy to abandon
-- Personalization without consent: "It's 11:42 PM. You should be asleep."
+The receipt ends with a quiet note: the shop never sent the visitor's time, device details or choices anywhere. Real shops can.
 
-At the bottom, the receipt says:
-
-> **"We never sent this data anywhere. Real shops can."**
-
-The visitor is released. But they leave knowing: **every holiday season, real shops do this**. The horror was not the ghosts. The horror is that it's **real**, and we participate every year.
+**The Echo.** The object this visitor left behind is passed, anonymously, to the next visitor's shop. Every visitor inherits something from the one before.
 
 ---
 
-## Design Philosophy: One Layout, Two Faces
+## Who is she?
 
-The shop does not rebuild itself after the reveal. It is the **same DOM**, the same navigation, the same grid positions, the same cart. Only the lighting, palette, and decay change.
+The woman in the letter, the television, the mirror, the portrait and the photograph is never named and never explained.
 
-A judge must be able to point at any haunted item and name what it used to be by day. The horror comes from **recognition**, not replacement.
+She is a witness. She is the one missing from the family portrait, the one who wrote the letter no one answered and the voice on the line no one picked up. She is everyone who was left behind when the house fell.
 
-## The Engine: Your Choices Drive the Horror
-
-There is no timer. The shop escalates because **the visitor keeps taking**. Every Add to Cart increases a hidden Weight. Every Weight threshold unlocks a new act: the shop acting on its own, the hand crawling, the phone ringing, the lights failing.
-
-The visitor can stop at any time. That they don't—**that is where the guilt lives**.
-
-## The Ghost's Identity
-
-The woman—the one in the letter, the mirror, the camera photo—is not explained. She is a **witness**. She was there when the war happened, when Christmas lost, when Folklord won. 
-
-The visitor catching the bat was their sin. She shows them what they have become: another ghost, another lost soul, another person who reached for something they should not have touched.
-
-She does not need a name. She is **everyone who was left behind**.
+She does not attack. In the end she shows the visitor what they took, and what they have become by taking it.
 
 ---
 
-## For Judges: Why This Story Matters
+## Design philosophy
 
-Re:Claim is a **Costume Contest** entry. Its costume is not a skin over a generic shop. The costume **is the shop's true face**, revealed through interaction.
+### One layout, two faces
 
-Every horror effect is a dark pattern turned literal:
-- Footprints walking to the cart (tracking you)
-- The watch running backward (stealing your time)
-- Snuck-in items (unauthorized additions)
-- Reviews dated tomorrow (fake social proof)
-- The storage descent (deeper and deeper rabbit holes)
+The shop never rebuilds itself after the Reveal. It is the same DOM, the same navigation, the same grid positions and the same cart. Only the light, the palette, the copy and the condition of the objects change. You should be able to point at any haunted object and name what it was by day. The horror comes from **recognition**, not replacement.
 
-The ending's receipt is not an Easter egg. It is **the thesis**: these patterns are real, they are used every holiday season, and we have been trained not to see them.
+### Your choices drive the horror
 
-The visitor's journey—from curious to cursed to complicit to confessing—mirrors our own relationship with manipulative commerce. We click. We scroll. We buy. And at the end, we wonder: *how did I get here?*
+There is no story timer. The shop escalates because the visitor keeps taking. Every Take adds to a hidden **Weight**, and the shop grows darker as it rises. The visitor can stop at any moment. That they don't is where the guilt lives.
 
-**Re:Claim makes you feel it.**
+### Quiet before loud
 
-The story was designed so that **every product, every ghost, every scare** points back to this one question: *Who cursed you? You cursed yourself.*
+Only one major effect plays at a time; the Stage rule keeps everything else still. Small, deniable movements do more than loud ones. There is exactly one jump scare, and it comes at the very end.
 
-That is what makes it haunting. That is what makes it Christmas horror. And that is why it belongs in the **Costume Contest**: because the costume is not what the shop wears. **The costume is what you wear when you shop.**
+### Dark patterns, made literal
+
+Every manipulative trick of holiday shopping becomes part of the haunting, and the receipt names each one at the end. The ghosts are fiction. The tricks are real.
+
+### A ceiling on intensity
+
+The war is fictional: no real places, flags or events. Blood stays at stains and prints. Nothing flashes more than three times per second, every effect has a reduced-motion version, and the browser's Back button and leaving the site always work.
+
+---
+
+## Why it belongs in the Costume Contest
+
+The Costume Contest asks for a haunting interface that is polished and unforgettable, where the spooky design enhances the app's function.
+
+In Re:Claim, the costume is not a skin over a generic shop. **The costume is the shop's true face**, revealed by the visitor's own actions. Every effect is tied to the object it comes from. Every scare grows out of an ordinary shopping action. The ending turns the experience into something useful: the visitor leaves able to name the tricks that were used on them, and to spot them the next time a countdown tells them to hurry.
+
+From curious to cursed to confessing, the journey mirrors our own relationship with holiday shopping. We click. We take. And at the end we wonder how we got here.

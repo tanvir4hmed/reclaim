@@ -1,114 +1,238 @@
 # How Kiro was used
 
-Running log for the required "How Kiro was used" write-up. Add an entry whenever a Kiro feature makes a real difference: what we did, why, and the result. Concrete examples and numbers beat general praise.
+Re:Claim was built entirely in **Kiro IDE** between Nov 15 and Dec 1, 2026, guided by written direction, feedback rounds and reference images from Tanvir Ahmed.
 
-## Kiro apps (IDE / CLI / Web / Crew)
+This document is the project's Kiro write-up. The first part follows the topics the Kiroween rules ask about. The second part is the development log, round by round, with concrete findings and numbers.
 
-- 2026-11-15: Project set up in Kiro IDE. Research of the hackathon rules and past winners done through the agent chat.
+- [At a glance](#at-a-glance)
+- [Kiro surfaces](#kiro-surfaces)
+- [Spec-driven development](#spec-driven-development)
+- [Steering docs](#steering-docs)
+- [Agent hooks](#agent-hooks)
+- [Property-based testing](#property-based-testing)
+- [The agent and its sub-agents](#the-agent-and-its-sub-agents)
+- [Custom agents, MCP and Kiro powers](#custom-agents-mcp-and-kiro-powers)
+- [What we learned](#what-we-learned)
+- [Development log](#development-log)
+
+---
+
+## At a glance
+
+| Kiro feature | Used | Where | What it changed |
+|---|---|---|---|
+| **Kiro IDE** | ✅ | The whole project | Research, specs, code, tests, review and docs in one place |
+| **Specs** | ✅ | `.kiro/specs/reclaim/` | 30 requirements, a design and 79 tasks before any code; revised three times as the concept changed |
+| **Steering** | ✅ | `.kiro/steering/` (3 files) | Rules, design direction and code conventions held steady across 17 feedback rounds |
+| **Hooks** | ✅ | `.kiro/hooks/` (3 files) | Property tests on save, licence reminders for assets, usage-log prompts |
+| **Property-based testing** | ✅ | `web/tests/core`, `web/tests/director`, `api/src` | Found a coverage gap, a `-0` persistence bug and an API validator that silently accepted bad input |
+| **Built-in sub-agents** | ✅ | Rounds 12–14 and long test runs | Parallel product builds from a shared brief; read-only pollers |
+| Custom agents | ❌ | — | Not needed; see below |
+| MCP | ❌ | — | The agent's built-in tools covered research and verification |
+| Kiro powers | ❌ | — | Not used |
+| Kiro CLI, Web, Crew | ❌ | — | Only the IDE was used |
+
+**Numbers:** 30 requirements · 79 tasks · 17 feedback rounds · 24 live 3D products · 62 web unit and property tests · 7 API tests · 18 Playwright tests on three device profiles · 0 image, model or audio files in the app.
+
+---
+
+## Kiro surfaces
+
+We used **Kiro IDE** only. It handled the whole loop in one place: researching the hackathon rules and past winners, writing the specs, building the app, running tests and Playwright captures, reviewing screenshots and writing the documentation.
+
+Kiro CLI, Kiro Web and Kiro Crew were not used, so we cannot compare them from experience.
+
+---
 
 ## Spec-driven development
 
-- 2026-11-15: `.kiro/specs/reclaim/requirements.md` drafted by the Kiro IDE agent from Tanvir's written plan, a mockup board and follow-up chat decisions. 30 requirements with EARS-style acceptance criteria.
-- Decisions changed during requirements, before any code: the offer notification trigger was replaced by a hiding cloth Ghost (Tanvir's idea, to fix the risk that judges miss a self-expiring notification); hover on the Ghost causes a storm flicker. Agent added a WCAG 2.3.1 flash limit to that effect, a touch two-tap rule and keyboard access. Sound moved to the last phase.
-- 2026-11-15 (revision 3): Tanvir replaced the hiding ghost with a Day bat that flies around the shop. The cursor becomes a reaching hand only over the bat; hover brings lightning and warning signs; clicking catches the bat, which jerks its head around, lunges and covers the screen with its wings while the Reveal happens in the dark. The Kiro-style sheet ghost moved to the climax. Product views now show ghostly events in the shop behind them. The agent rewrote Requirements 8–9 and replaced every Ghost reference across the spec with a script, then checked that none were left.
-- 2026-11-15 (revision 2): story/psychology section added to the spec; the Ghost became an original homage to Kiro's ghost mascot (agent flagged that embedding the official logo may conflict with Rules section 11); photos replaced by real-time 3D "live objects" (Req 31); a one-Anomaly-at-a-time "Stage" rule added for pacing; new consequences for shoes, watch, mirror, typewriter, telephone, photo, bats and a crawling severed hand; ten more anomalies (Req 32) and a postcard + director mode (Req 33).
+### How the specs are structured
 
-- 2026-11-15: `.kiro/specs/reclaim/design.md` written by the Kiro IDE agent from the approved requirements. It defines the layer stack (DOM, decals, darkness overlay, shared WebGL canvas, hit proxies, overlays, inspection canvas), a pure reducer as the testable story core, a Director for Stage/light/attention/acts, a shared decay shader for in-place damage, and a property-based test plan mapped to requirement numbers. While designing, the agent found that one WebGL context cannot sit both under the product view's blur and above it, and changed Requirement 27.2 to allow a second context only during inspection.
+| File | What it holds |
+|---|---|
+| [`requirements.md`](../.kiro/specs/reclaim/requirements.md) | 30 requirements with EARS-style acceptance criteria, drafted by the agent from Tanvir's written plan, a mockup board and chat decisions |
+| [`design.md`](../.kiro/specs/reclaim/design.md) | The architecture: layer stack, a pure reducer as the testable story core, a Director for timing and light, a shared decay shader, and a property-test plan mapped to requirement numbers |
+| [`tasks.md`](../.kiro/specs/reclaim/tasks.md) | 79 tasks in 12 groups, each linked to requirements, with a **quality gate** (task 4.5): Tanvir approved the first live object before the pipeline was used for the rest |
+| [`STORY.md`](../.kiro/specs/reclaim/STORY.md) | The narrative and design philosophy |
+
+### The spec changed with the concept
+
+The spec was revised three times on Nov 15, before any code was written:
+
+1. **First draft.** The reveal was triggered by an offer notification. Tanvir replaced it with a hiding cloth ghost, because judges might miss a notification that expires by itself. The agent added a WCAG 2.3.1 flash limit to the ghost's storm flicker, a two-tap rule for touch screens and keyboard access. Sound moved to the last phase.
+2. **Revision 2.** A story and psychology section was added. Product photos became real-time 3D "live objects" (Requirement 31). A **Stage** rule allowing one anomaly at a time was added for pacing, along with new consequences for many products, ten more anomalies (Requirement 32) and a director mode (Requirement 33). The agent also flagged that embedding the official Kiro logo might conflict with the rules (section 11), so the ghost became an original homage instead.
+3. **Revision 3.** Tanvir replaced the hiding ghost with a **bat** that flies around the shop. Catching it triggers the Reveal in the dark of its wings. The agent rewrote Requirements 8–9, replaced every "Ghost" reference across the spec with a script, and then checked that none were left.
+
+### The design caught problems before the code did
+
+While designing, the agent realised that one WebGL context cannot sit both under the product view's blur and above it. It changed Requirement 27.2 to allow a second context only while a product is being inspected. That decision survived unchanged to the final build.
+
+### Specs compared with vibe coding
+
+The specs gave the project its **skeleton**: the reducer/Director split, the layer order, the Stage rule and the test plan were all decided on day one and never had to be undone. The later rounds were closer to directed iteration: Tanvir wrote feedback, often with reference images, and the agent turned each request into a numbered brief (saved in `docs/prompts/`) before building.
+
+The combination worked well. The spec made large changes cheap, because the architecture already had a place for them. Swapping the radio for a television, or removing three products, touched a known set of files. Free-form iteration on top of that skeleton kept the creative work fast.
+
+---
 
 ## Steering docs
 
-- `.kiro/steering/hackathon-rules.md` (always included): keeps every change inside the Kiroween 2026 rules and the Costume Contest goals.
-- `.kiro/steering/design-direction.md` (always included): palettes, composition cues from the mockup, and craft rules (every effect needs a reason, reduced-motion alternatives).
+Three always-on steering files in `.kiro/steering/`:
 
-- 2026-11-15: `.kiro/specs/reclaim/tasks.md` written: 12 groups, 79 tasks, each linked to requirement numbers, with a quality gate (task 4.5) where Tanvir approves the first live object before the pipeline is used for the rest.
-- 2026-11-15, task 1 (setup): before installing anything, the agent searched the web and found that Node 20 on the dev machine had reached end of life on 2026-04-30; Tanvir upgraded to Node 26 LTS. During the API install, npm 11 blocked `better-sqlite3`'s native install script. Instead of approving a native build, the agent switched the Echo service to Node's built-in `node:sqlite`, which also removes a native build from the Docker image. The agent also turned off Fastify's default request logs because they include client IP addresses (Requirement 24.4).
+| File | What it enforces |
+|---|---|
+| `hackathon-rules.md` | Kiroween 2026 compliance: never ignore `/.kiro`, keep the MIT licence, no pre-existing code, record every asset licence, English only, keep the app live until Jan 29, 2027, and the Costume Contest goals |
+| `design-direction.md` | Palettes for both states, composition cues from the mockup, and craft rules: one layout for both states, *every horror effect needs a reason tied to the object*, slow and deniable motion over loud motion, a reduced-motion version of everything |
+| `code-conventions.md` | Strict TypeScript, a pure `src/core`, one folder per product, only two `<Canvas>` elements ever, a DOM control for every 3D object, pinned dependencies, no analytics and no logged identifiers |
 
-## MCP
+**The rule that mattered most:** *one request, one change.* Late in the project, when Tanvir tried a different final scare and then rolled it back, the agent reverted only that commit and restored exactly the pieces he named from git history (`git checkout <sha> -- <file>`), instead of rewriting them. Without a firm rule against unrequested edits, late feedback rounds tend to break things that already work.
 
-Not used in this project. The agent's built-in web fetch, shell and file tools covered research and verification.
+The craft rule *every effect needs a reason* shaped the whole Take system: each product's scare is tied to what the object is, and there is exactly one jump scare in the experience.
 
-## Property-based testing
-
-_(which requirements, what it caught)_
-
-- 2026-11-15, task 2.3: the first version of the property tests passed, which looked fine. The agent added a coverage test that samples the event generator and counts how many runs reach each story phase. It showed only 55 of 1000 random runs ever reached the Haunted state, so the properties about checkout, acceptance and the ending were almost never exercised. The generator was rewritten to mix random events with scripted visitor actions (catch the bat, buy a few items, go through checkout). With that change, the coverage test enforces minimum counts, and all properties still hold. Lesson for the write-up: a green property test is not evidence on its own; measure what the generator reaches.
-
-- 2026-11-15, task 3: the persistence round-trip property failed once on a random seed: a Lasting mark with rotation `-0` came back from JSON as `0`, so the loaded state was not equal to the saved one. A unit test would never have tried `-0`. The agent wrote two regression tests, confirmed they fail without the fix, then made the reducer normalize `-0` and reject non-finite mark coordinates. The new contrast test on the design tokens also failed for the haunted button outline (1.6:1 against cards); a dedicated outline colour was added so both palettes pass WCAG AA.
-
-- 2026-11-16, tasks 3–12 (single long agent session in Kiro IDE, Tanvir granted blanket execution permission). Findings that changed the code:
-  - **Quality gate by screenshot:** the agent drove Playwright to screenshot the Day shop, the product view and the haunted grid, then looked at the images itself. That showed the pocket watch rendering well, and the doll dress washing out pink, the shoes too flat and the typewriter over-dusted. Materials and framing were tuned from the screenshots.
-  - **WebGL context limits found while designing:** native `<dialog>` lives in the browser's top layer, so no canvas can paint above it. The inspection therefore uses its own canvas, and environment maps are set per scene, because a PMREM texture cannot be shared across WebGL contexts.
-  - **The API allowlist property test failed:** Fastify's default JSON validation silently strips unknown fields and accepts the request. AJV was set to reject them.
-  - **e2e found three real bugs:**
-    1. A second quick Add to Cart lost its Consequence, because the Stage refused it. Visitor Consequences now queue.
-    2. Fast typing followed by Escape raced async router navigations. The shop query moved to a synchronous store mirrored with `replaceState`.
-    3. A quick second tap on the bat read stale React state. The tap handler now reads the store.
-  - **React Compiler lint rules (react-hooks 7):** they flagged refs written during render, setState in effects, `Math.random` in render and hook-value mutation. Each was refactored rather than silenced.
-
-- 2026-11-21, realism and feedback round (Kiro IDE agent, same blanket permission). Tanvir reviewed the build and asked for realistic objects, a scarier bat, a skeleton-hand cursor, clear cart confirmation and stock limits, a single fast checkout ghost and a shadow lady in the mirror. What the agent did and found:
-  - **Code-only realism:** generated surface textures (wood grain, leather, knit, fur, paper, metal, ceramic, wax) feed the shared material factory, and the hero became a live 3D still life. After the Reveal a procedural ruined street (seeded skyline with window holes, a moon, a fire glow) stands behind it. No photos or third-party models.
-  - **Screenshot review caught layout bugs:** the first ruined skyline ran behind the hero copy and made the subtitle unreadable, because the shared canvas paints over the DOM. The skyline now starts right of the copy. When the hanging bat was flipped, its legs read as rabbit ears; the wings were redrawn to wrap the body. A haunted bat hung over a category title; tiles now use corner perches.
-  - **Flaky e2e diagnosed instead of retried:** catches failed only in full runs. A probe test showed the Reveal completes in about 2.5 s on its own; with two parallel workers, software WebGL starved the timers. The suite now runs one worker, and if the Reveal ever stalls, the failure message reports the lunge step and saved phase.
-  - **New e2e coverage:** the "Added to your cart" toast, and the "greedy" refusal past the stock limit, by day and after the Reveal.
-  - **Sub-agents:** while the agent's shell was busy with a long Playwright run, it delegated polling of the log and screenshot files to a sub-agent limited to file reads.
-- 2026-11-22, second feedback round from Tanvir's reference images (bat in flight and hanging, a haunted hero, a found-footage scare). The agent redrew the bat (torn red-lit wings, wrapped-wing cocoon, head that turns to follow the pointer with burning eyes), painted the haunted hero's ruined world on a canvas in code (red moon, smoke, gothic ruins, Ferris wheel, rubble, embers, an XMAS → HALLOWEEN sign), added idle haunted life to every product, a jack-o'-lantern beside the bear, inline cart confirmations instead of a popup, and the jump scare after Accept. Screenshot review drove fixes the agent would not have caught from code: the pumpkin's carved face was buried under the rind's ribs, its spill light washed the rind out, and the scare's hair strands read as prison bars.
-- 2026-11-22, third round: a Take scare for every product (fx/scares), each tied to the object's story (the watch counts down your time, the typewriter types the real time and "YOU ARE NOT [alone]", the radio's roll call ends with "the one listening", the camera's Polaroid of you shows her behind you, the music-box dancer spins but her face never leaves you, and so on). The agent wrote a screenshot spec that triggers all of them in one run and reviewed every frame; that review caught the footprints walking away from the viewer instead of toward them, a teddy scene that read as a plain slit, the lunge and the final scare looking blurry because small elements were scaled up (now laid out at final size and scaled down), and the shoes not reading as shoes (rebuilt as lace-up boots). The doll's idle eye movement was removed at Tanvir's request: her one look, after you take her, is the scare.
-- 2026-11-22, fourth round: Tanvir asked that every Take happen in the object itself, not as text overlays. The agent wrote the request up as a reusable prompt (`docs/prompts/round-4-feedback.md`) and built a `useTaken` hook (seconds since the take, Infinity on reload or reduced motion, so every model shows its end state honestly). Then, per model: the envelope opens on her photo and "YOU KILLED ME"; a jagged wedge is bitten out of the cake; the typewriter stops and KILL ME seeps in; the calendar shows the current month and crosses out today; the soldier snaps at 90 degrees; the radio is tuned station by station to a red "Hz" mark; the gift opens on a skull and a bat escapes the card; mittens became a rocking chair that rocks forever; a black ghost beats against the snow globe; the truffles become small heads; the music box bursts into springs and gears; the candle takes the whole page dark; the bear bleeds; shoe prints wander the page. The haunted shop got a painted backdrop with the pumpkin in it. Screenshots of each event were reviewed; they caught the letter's page leaving the frame and the globe ghost being too small to see.
-- 2026-11-22, fifth round (`docs/prompts/round-5-feedback.md`, 16 items). The key finding was architectural: several Take events only appeared after the product view closed, because the view is a native modal `<dialog>` in the browser's top layer, above every z-index on the page. The agent added a `TopLayer` portal that renders effects inside the open dialog (Polaroid, ornament reflection, the teddy's sword slash, the candle's dark) and a second copy of the walking shoe prints drawn over it. Other work: the watch runs forward until taken; blood tears for the doll; the phone handset lifts to an unseen ear and bleeds; a skeleton hand climbs out of the broken soldier; a shared face-up skull model (sockets, nose hole, teeth facing up, blood) for the gift and the truffles; the teddy is beheaded by one stroke, its head rolling onto the floor; the candle blacks out the window, claws thud into the glass, and the pointer becomes the flame that lights the way to the close button; the checkout ghost cuts in already close, jerks, then lunges to fill the screen; the pumpkin went back to its grid-cell size, among a code-painted graveyard (stones, crosses, fence, dead tree, mist) with no empty floor under the shelves. A false "greedy" note on the teddy was traced to the ambient "sneak into cart" quirk, now limited to the child's drawing. A new screenshot test takes items from inside the product view to prove each event plays there.
-
-- 2026-11-23, sixth round: a detailed bat-refinement brief from Tanvir (`docs/prompts/round-6-bat.md`). Before changing anything, the agent wrote a Playwright capture (`e2e/tests/visual-bat.spec.ts`) that measures the live bat (box, drawn silhouette, ears, feet) and draws a large copy from the same SVG. It ran this on the deployed version to get a baseline: Christmas 36 x 88 px, haunted 42 x 103 px (the two modes did not match). Both now share one size and anchor (`hangBox`, 28.8 x 70.5 px, exactly 0.8 of the Christmas bat), and the measurements confirm it on desktop and phone. The ears are half their original absolute length (0.5 / 0.8 = 0.625 inside the already-scaled drawing, to avoid compounding) and grow from the sides of the head. The drawing gained a short neck, pointed wrist corners, layered membrane shading, low-contrast bones and veins, clearer eyes, nose and mouth, and slender feet with hooked claws. The expression shapes (slits, scowl, fangs, glowing eyes) were left as they were. The same round fixed the pocket watch running forward in the full product view after it was taken; screenshots before and after the take confirm the direction.
-- 2026-11-23, seventh round (`docs/prompts/round-7-flight.md`): the bat now flies at the scale it hangs at, with no grow-and-shrink. The skeleton-hand cursor is half its old size. The catch lunge starts from the bat's own flying size, and a new flying drawing was built from Tanvir's written brief: wide burgundy wings with hooked tips, layered recesses and ridges, near-black fur, small amber eyes, and relaxed legs. The reference image was not attached, so the agent said so and worked from the text. It extended the bat capture to sample the lunge every animation frame inside the page, because screenshots were too slow. That data confirmed the face ends the approach at 43 % of the viewport height. It also exposed a real bug: on a slow renderer the dark step began while the black shade was still part-transparent, because a killed GSAP tween left its inline opacity behind. The fix clears it so the stylesheet's full black takes over.
-- 2026-11-24, eighth round (`docs/prompts/round-8-feedback.md`, 16 products). The pocket watch's time became a pure function of the wall clock and the stored take time (`watchClock.ts`, with a unit test), so the card and the full view can no longer drift apart; a temporary probe spec confirmed it reads the visitor's time before the take and runs backward from 2:50 after. The rest of the round rebuilt Take events in the models themselves: an instant camera that turns to you, flashes and prints; a skull on a spring in the gift and several in the music box; the calendar's blood cross, "Saint Nicholas" and claw tear; pressure dents in the chair's cushions; a genie-like shadow in the globe; the teddy cut at the throat. Findings along the way:
-  - **Shader bug:** a new `matte` option for haunted leather failed to compile (`specularIntensity: no such field`), because three.js names that field differently in the physical material. It now scales `specularColor`.
-  - **Transmission glass hides transparent objects:** the globe ghost was invisible in screenshots because three.js leaves transparent meshes out of the transmission pass. Its solid parts are now opaque.
-  - **A stale shader kept the ornament opaque:** after the take the bauble looked unchanged. React reused the same material and only flipped `transparent`, but three.js had compiled it as opaque, which forces alpha to 1. Keying the two materials builds a new one.
-  - **Screenshot review** caught chest blood that rendered as dark lumps (now a decal painted onto the fur and repainted as the bleed spreads), grey-looking pools (specular reflection at a grazing angle; now Lambert), a gift skull bouncing out of frame, chair dents too faint to see, and a capture script whose forced clicks hit a neighbouring card's Add button after a layout shift, and a retry click that opened a slow view twice so Close stepped back onto the same product.
-  - **The full e2e suite caught a phone-only stall:** after the shoes were taken from a card, clicks on the phone project never completed. Lasting prints now come from the whole walk, and the walk's jitter could put some past the card's edge and off the side of the 390 px screen. Every print is now clamped inside its area, and the test passes again. The reduced-motion story test was updated to accept the lasting marks, which under reduced motion appear at once instead of walking.
-  - **Lint (React Compiler rules)** flagged ref and memo misuse in the new models; each was refactored.
-- 2026-11-24, ninth round (`docs/prompts/round-9-bat-reference.md`): Tanvir attached the bat reference image that round 7 had only described. The agent redrew the flying bat's wing geometry from it: a high wrist with a long hooked thumb, an outer tip, deep scallops through four finger tips, holes kept inside the scallops, a crimson scaly membrane (an SVG pattern), a shaggy torso outline, taller upright ears, and strong legs with spread claws. The lunge now grows at a constant proportional rate (size s0^(1−t)), with slow, shallow wing beats, so the approach reads as a steady glide instead of a late rush. The mid-flight swell from before round 7 came back for both the Christmas and the haunted bats. Each bat is laid out at its swollen size and scaled down, so the SVG is never enlarged from a small raster, and the haunted bats are now placed by their centre so that changing size does not make them slide. The bat capture spec was extended to sample the bat's width every frame through one flight (92 px at take-off, 152 px mid-flight) and to draw the close-up with the wings held still for comparison with the reference.
-- 2026-11-24, tenth round (`docs/prompts/round-10-bat-flight.md`): the scripted "turn" step of the catch (a 180° flip with an overshoot, then a straight-line approach) was removed. The bat now takes off as it does by day and flies a cubic Bézier path for its face: it drops off the perch, swings toward the middle, banks round and comes in from above. Its size grows slowly at take-off and faster near the glass. The wing beats are driven from JavaScript with one continuous phase, so the day flight's fast, deep flapping slows into wide, shallow strokes without a jump (CSS keyframes cannot change amplitude mid-animation). The flying drawing's frame went from 244 to 332 units wide. The wings reach 158 units out and are flatter, with a membrane in front of the arm from the neck to the wrist, while the body keeps its size. The face ends at 33.5 % of the screen height instead of 43.5 %, so in the close-up the wings cover the top of the screen. The whole catch got faster (grab plus lunge went from 2.49 s to 2.12 s). The capture also caught a regression: with the wider frame, the hanging bat held in the fist would have been squeezed into the flying aspect ratio, so the grab step now gets the hanging box's own height. The full e2e run then failed on a machine at 80–100 % CPU from other apps: unrelated and reduced-motion tests failed as well, and the run took 22 minutes instead of 10. Tanvir chose to push with typecheck, lint and unit tests passing and to re-run e2e afterwards.
-- 2026-11-24, eleventh round (`docs/prompts/round-11-feedback.md`, 15 items, two of them full rebuilds from reference images).
-  - **Framing:** the product view now measures each model's visible bounds after it has laid itself out and moves the camera back until the object fits with a margin. Models whose Take event grows beyond their resting shape (the lifted receiver, the rising letter, the candle's smoke) add an invisible bounds box, so they are framed for it from the start. A new day-mode capture checks every full view before any Reveal.
-  - **Shoe prints** moved out of page-coordinate decals into an SVG inside the shoes' own picture (the full view and the card), so no print can ever land outside it.
-  - **Physical layering:** the envelope is separate meshes (far panel, letter, pocket with its V, hinged flap, seal halves), so the letter is hidden by real occlusion, not by tricks. The camera's print is cut at the slot by a clipping plane that follows the camera's turn. The globe's hands use an alpha test, because the transmission glass leaves transparent objects out. The music box and teddy project their 3D point (the leaving skull, the throat) to the screen, so the overlay starts exactly there and stays inside the picture.
-  - **Doll:** measured from the reference in units of its height (shapes.ts), with a deformed porcelain head, glass eyes that turn from the corner onto the camera, painted face decals for both versions, ringlets as swept corkscrews, a fur-trimmed Santa hat with holly, a lace-tiered velvet skirt and the teddy in her arms.
-  - **Screenshot review caught:** eyelids that covered the eyes, a doubled vertex that left a sliver in the flap (the photo showed through it), the flap covering less than the pocket's V near the corners, prints overlapping into a jumble, a smoke ghost made of dots, and a blood message too small to read. Each was fixed and checked again.
-- 2026-11-25, twelfth round (`docs/prompts/round-12-feedback.md`, 19 items).
-  - **Scroll lag, found by reasoning about the compositor:** every 3D object lived on one `position: fixed` canvas that redrew a frame after the browser had already scrolled the page on its own thread, so the objects floated and caught up. The canvas is now part of the scrolling document: a strip 40 % taller than the window (20 % above and below), inside a clip the size of the page, slid to the current scroll on each frame, with drei's View offset fed from it. Between frames the browser scrolls it with the page, so nothing can lag. The darkness overlay moved above the canvas, so the objects dim with the page instead of glowing over it.
-  - **Sub-agents in parallel (scatter-gather):** the six new products (hourglass, sleigh and reindeer, oil lamp with a ghost, jack-in-the-box, nutcracker, talking board) went to three sub-agents with a shared written brief (conventions, framing, Take timing, lint rules), and the haunted background additions (pumpkin-head scarecrow, howling werewolf, graveyard skeletons) to a fourth. The lead agent did the registry (ids, catalog, API allowlist, tests), the 13 fixes and the review in the meantime.
-  - **Product view jerk:** the camera was fitted two frames after the view was shown and again when the orbit controls arrived. The fit now waits for the controls, the canvas fades in only once it is framed, and later refits glide.
-  - **Removed products** (cake, tin soldier, glass ornament) touched ids, catalog, models, consequences, idle motion, the API allowlist, unit tests and three e2e specs; the fly that belonged to the cake went with it.
-  - **A phone-only e2e failure traced by a probe test:** buttons on the phone were "not stable" for Playwright. A throwaway probe sampled every ancestor's box frame by frame and showed the shop's single grid column changing width by about a pixel, because a card's content set the track's minimum width. `min-width: 0` on the shelf column and the grid cells fixed it, and the phone story tests passed again.
-  - **Screenshot review** of a new "haunted shop overview" capture (hero, wheel-scrolled shelves, graveyard, the shop in the dark) confirmed the objects stay on their cards mid-scroll, and caught the scarecrow hidden behind the hero sign.
-- 2026-11-25, thirteenth round (`docs/prompts/round-13-feedback.md`, 12 items, two reference images).
-  - **One size for every product:** a shared measure (`gl/fit.ts`) takes a model's main body, leaving out invisible bounds boxes and parts marked `userData.extra` (the watch chain). The shelf card scales and centres each model to fill the same share of its picture, hidden until measured so nothing jumps; the product view fits its camera to the same body, and after the Take refits to the reserved room the Take grows into, gliding there.
-  - **Sub-agents again, with the reference images described in words:** the candle and its smoke ghost (a painted 1024 × 1536 smoke texture on a camera-facing plane, revealed and warped in a shader), the instant camera rebuilt as the reference Polaroid (aged canvas textures, an iris shutter in the lens, the shared ghost photo on the print), and the telephone's invisible hand (blood runs that leave bare handle where the fingers are). The lead agent did the doll, the letter, the teddy timing, the checkout ghost, the ending, the shelf and view fitting, and removed the talking board.
-  - **The ghost photo** is now one drawing (`drawWitchPhoto`) shared by the letter and the camera print, redrawn after the reference print. The letter's message uses Creepster (OFL, self-hosted via `@fontsource/creepster`, recorded in `ASSETS.md`), drawn only after `document.fonts.load` resolves.
-  - **Teddy timing coupled, not tuned:** the sword stroke records when it went up on screen, and the bear is only cut a fixed time after that, so the blow is always seen first however late the overlay mounts.
-  - **Screenshot review** with a burst capture inside the product view (now with a pre-Take frame and a console-error log) checked each Take; it led to thicker blood runs on the phone, a bigger and denser smoke ghost, and a doll that clearly looks away before it snaps round.
-  - **Follow-up:** the telephone was rebuilt by a sub-agent after a reference photo (W48), the candle's smoke reduced to one straight column with a small face, and the product view now frames a model's `userData.frame` box from the start instead of zooming at the Take. Screenshots caught the phone's blood reading pale pink (a mirror-like clearcoat catching the studio light) and the camera rising out of place.
-- 2026-11-26, rounds 14–17.
-  - **Round 14:** the television replaced the radio, the doll, shoes, candle and teddy were rebuilt by sub-agents from reference images, and product sizes are now remembered across reloads (`gl/fit.ts`). Burst screenshots showed where the sub-agents' blind builds missed the references.
-  - **Credits running low:** Tanvir asked for develop-and-push without browser testing. The agent kept typecheck, lint and unit tests as a gate before every push, because a failing CI build blocks the deploy.
-  - **Rounds 15–17:** Tanvir tried a different final scare and then rolled it back. The agent reverted that commit, then restored exactly the parts he named from git history (the candle's smoke ghost and the globe's black hands) with `git checkout <sha> -- <file>`, instead of rewriting them. The last ghost now ends on black with "Forgive me, Lord, for I have sinned." written in blood.
-  - **Lesson:** one request, one change. A steering-style rule against unrequested edits matters most late in a project.
-- 2026-11-26, cleanup: Tanvir asked for everything unused to be removed. The agent wrote a throwaway script that walks the import graph from `main.tsx`, checks every exported name and package.json dependency against the rest of the code, and lists CSS classes the code never mentions (skipping names that are built dynamically). It removed the unused `postprocessing` dependency, the orphaned `fx/scares/Figure.tsx`, six unused exports, nginx's empty `/models/` route, about 80 dead CSS rules from the earlier overlay scares and the old dust sheets, and the keyframes only they used.
-- 2026-11-26, submission docs: the agent wrote `docs/ARCHITECTURE.md`, `docs/TECH_STACK.md`, `docs/SUBMISSION.md`, three SVG diagrams drawn by hand in code (`docs/diagrams/`) and `.env.example`, and rewrote the README. Facts were taken from the code (`package.json` files, the Dockerfiles, nginx config, the CI workflow, the API routes), and `git ls-files` confirmed there are no image or audio files.
+---
 
 ## Agent hooks
 
-- `.kiro/hooks/core-property-tests.json` (PostFileSave on `web/src/core` and the Director's pure modules): runs the core and Director property tests on save.
-- `.kiro/hooks/assets-license-guard.json` (PostFileCreate under `web/public`): reminds the agent to add source and license to `ASSETS.md` before committing.
-- `.kiro/hooks/kiro-usage-log.json` (PostTaskExec): prompts a log entry here after each spec task.
-- These were created on 2026-11-16 and take effect from the next session. They have not run yet at the time of writing.
+| Hook | Trigger | Action |
+|---|---|---|
+| `core-property-tests.json` | **PostFileSave** on `web/src/core` and the Director's pure modules (`flash`, `stage`, `footprints`) | Runs `vitest run tests/core tests/director`, so the story invariants (cart unchanged by the Reveal, flash limit, Stage rule) are checked the moment a file is saved |
+| `assets-license-guard.json` | **PostFileCreate** under `web/public` | Reminds the agent to add the source and licence to `ASSETS.md` before committing, as the Kiroween rules require |
+| `kiro-usage-log.json` | **PostTaskExec** | After each spec task, prompts a dated entry in this file, recording only what actually happened |
 
-## Kiro powers
+The hooks were created on Nov 16, during the first long build session, and take effect from the next session. The assets hook never had anything to catch, because every visual was made in code and nothing was ever added to `web/public`. That was a design choice the hook helped keep honest.
 
-Not used in this project.
+---
 
-## Custom agents
+## Property-based testing
 
-No custom agent was defined. The Kiro IDE agent used built-in sub-agents:
+Property tests use **fast-check** with Vitest, and they caught three problems that example-based unit tests would not have.
 
-- **Scatter-gather builds:** product models were built in parallel from a shared written brief (rounds 12–14).
-- **Pollers:** some sub-agents were limited to reading files and polled long Playwright and CI runs while the main shell was busy.
+### What the properties cover
+
+| Area | Properties | Requirements |
+|---|---|---|
+| **Story reducer** | The cart is unchanged by the Reveal; only `BAT_CAUGHT` leaves the day state; Weight and act only grow; each consequence plays once; checkout needs the agreement; reset works; save and load round-trip exactly | 6, 10, 12, 22, 37 |
+| **Director** | The flash limiter never exceeds three flashes per second; the Stage scheduler keeps one major anomaly at a time | 26.5, 34, 35 |
+| **Footprints** | The shoe-print path alternates feet and ends at the cart | 13 |
+| **Echo API** | Only allowlisted values are accepted | 24 |
+
+### What they caught
+
+1. **A green test that tested almost nothing.** The first reducer properties all passed. The agent then added a coverage test that counts how many generated runs reach each story phase. Only **55 of 1,000** random runs ever reached the haunted state, so the properties about checkout, Accept and the ending were almost never exercised. The generator was rewritten to mix random events with scripted visitor actions (catch the bat, take a few items, go through checkout), and the coverage test now enforces minimum counts per phase.
+2. **`-0` broke save and load.** On one random seed, a lasting mark with rotation `-0` came back from JSON as `0`, so the loaded state did not equal the saved one. No hand-written unit test would have tried `-0`. The agent wrote two regression tests, confirmed they failed without the fix, then made the reducer normalise `-0` and reject non-finite mark coordinates.
+3. **The API accepted what it should have rejected.** The allowlist property failed because Fastify's default JSON validation silently *strips* unknown fields and then accepts the request. AJV was configured to reject them instead.
+
+The same session's contrast test on the design tokens also failed: the haunted button outline was 1.6:1 against the cards. A dedicated outline colour now lets both palettes pass WCAG AA.
+
+---
+
+## The agent and its sub-agents
+
+### Screenshot review
+
+The agent drove Playwright to capture the shop, the product view and each Take, then **looked at the images itself**. This caught problems no code review could: a doll's dress washing out pink, a bat whose legs read as rabbit ears, a pumpkin face buried under the rind, a ruined skyline running behind the hero text, footprints walking *away* from the viewer.
+
+### Measuring instead of guessing
+
+When the bat needed refining, the agent first wrote a capture spec that **measured** the live bat (its box, silhouette, ears and feet) on the deployed build. The Christmas and haunted bats turned out to be different sizes (36 × 88 px and 42 × 103 px); both now share one 28.8 × 70.5 px box. Later captures sampled the lunge every animation frame to confirm where the bat's face stops, and exposed a real bug along the way.
+
+### Sub-agents
+
+- **Scatter-gather builds (rounds 12–14).** Six new products went to three sub-agents with a shared written brief (conventions, framing, Take timing, lint rules), and the haunted background additions went to a fourth. Meanwhile the lead agent did the registry, thirteen fixes and the review. Burst screenshots then showed where the sub-agents' builds had drifted from the reference images.
+- **Pollers.** While the main shell was busy with a long Playwright run, read-only sub-agents polled the log and screenshot files.
+
+---
+
+## Custom agents, MCP and Kiro powers
+
+- **Custom agents:** none defined. The built-in agent and sub-agents, held in line by the steering files and shared written briefs, covered every role we needed.
+- **MCP:** not used. The agent's built-in web fetch, shell and file tools covered rule research and verification. For example, before installing anything, the agent searched the web and found that the dev machine's Node 20 had reached end of life, so Tanvir upgraded to Node 26.
+- **Kiro powers:** not used.
+
+---
+
+## What we learned
+
+1. **Detailed direction gives Kiro more to work with.** Intention, emotional context, references and expected behaviour produced a fuller plan before building. Reviewing that plan early kept the build close to the vision.
+2. **A green test is not evidence on its own.** Measure what the generator actually reaches.
+3. **Look at the result.** An animation can run without errors and still reveal too little, leave its frame or arrive at the wrong moment. Screenshots reviewed by the agent caught what code review could not.
+4. **Measure before you refine.** Numbers from the live page settled questions that opinions could not.
+5. **One request, one change.** A rule against unrequested edits matters most late in a project.
+6. **Diagnose flaky tests instead of retrying them.** Every intermittent failure in this project turned out to have a real cause.
+
+---
+
+## Development log
+
+Concise, dated entries for each round. The feedback briefs for rounds 4–13 are saved in [`docs/prompts/`](prompts/).
+
+### Nov 15: research, specs and setup
+
+- **Research:** the agent read the hackathon rules and studied the 2025 winners (see [KIROWEEN_RULES.md](KIROWEEN_RULES.md)).
+- **Specs:** requirements, design and tasks were written and revised three times, as described [above](#spec-driven-development).
+- **Task 1, setup:** the agent found that Node 20 had reached end of life on Apr 30, 2026, and Tanvir upgraded to Node 26 LTS. npm 11 blocked `better-sqlite3`'s native install script, so instead of approving a native build, the agent switched the Echo service to Node's built-in `node:sqlite`. That also removed a native build from the Docker image. It turned off Fastify's default request logs because they include client IP addresses (Requirement 24.4).
+- **Tasks 2–3:** the reducer, persistence and the first property tests. These uncovered the coverage gap and the `-0` bug, and the contrast test fixed the haunted outline colour.
+
+### Nov 16: tasks 3–12 in one long session
+
+Tanvir granted blanket execution permission, and the agent worked through the plan.
+
+- **Quality gate:** the agent screenshotted the day shop, the product view and the haunted grid, and reviewed them. The pocket watch passed; the doll's dress, the flat shoes and the over-dusted typewriter were tuned.
+- **API:** the allowlist property caught Fastify silently stripping unknown fields.
+- **End-to-end tests found three real bugs:**
+  1. A quick second Add to Cart lost its consequence because the Stage refused it. Consequences now queue.
+  2. Fast typing followed by Escape raced async router navigation. The shop query moved to a synchronous store, mirrored to the URL with `replaceState`.
+  3. A quick second tap on the bat read stale React state. The handler now reads the store.
+- **React Compiler lint rules** flagged refs written during render, `setState` in effects, `Math.random` in render and hook-value mutation. Each was refactored, not silenced.
+- The three hooks were created.
+
+### Nov 21: realism
+
+Tanvir asked for realistic objects, a scarier bat, a skeleton-hand cursor, clear cart confirmation and stock limits, a fast checkout ghost and a shadow lady in the mirror.
+
+- **Code-only realism:** generated surface textures (wood grain, leather, knit, fur, paper, metal, ceramic, wax) feed the shared material factory. The hero became a live 3D still life with a procedural ruined street behind it after the Reveal.
+- **Screenshot review caught:** the skyline running behind the hero text, the flipped bat's legs reading as rabbit ears, and a bat hanging over a category title.
+- **A flaky test diagnosed:** catches failed only in full runs. A probe showed the Reveal takes about 2.5 s on its own, but with two parallel workers, software WebGL starved the timers. The suite now runs one worker and reports the exact lunge step if the Reveal stalls.
+- New coverage for the "Added to your cart" toast and the stock-limit refusal.
+
+### Nov 22: rounds 2–5, a Take for every product
+
+- **Round 2:** the bat was redrawn from reference images. The haunted hero's world was painted in code: red moon, smoke, gothic ruins, a Ferris wheel, rubble, embers and the XMAS → HALLOWEEN sign. Every product gained idle haunted life, and the jump scare after Accept was added.
+- **Round 3:** a Take scare for every product, each tied to its object's story. A screenshot spec triggered them all in one run. Review caught footprints walking the wrong way, a teddy scene that read as a plain slit, and a blurry lunge (now laid out at full size and scaled *down*).
+- **Round 4:** Tanvir asked for every Take to happen *in the object itself*, not as text overlays. The agent wrote the request up as a reusable brief and built a `useTaken` hook that shows each model's end state honestly on reload or under reduced motion. Then it rebuilt each Take inside its model.
+- **Round 5:** an architectural finding. Several Takes appeared only after the product view closed, because the native `<dialog>` lives in the browser's top layer. The agent added a `TopLayer` portal so effects render *inside* the open dialog, plus a screenshot test that takes items from the product view to prove it.
+
+### Nov 23–24: rounds 6–10, the bat
+
+- **Round 6:** the agent **measured** the live bat before changing it and unified the two states' sizes (see [above](#measuring-instead-of-guessing)). The ears were halved without compounding the existing scale, and the anatomy was refined. The same round fixed the pocket watch running forward in the full view after being taken.
+- **Round 7:** the bat now flies at the size it hangs at. The reference image was missing, so the agent said so and worked from the written brief. Frame-by-frame sampling exposed a bug: on slow renderers the dark step began while the black shade was still partly transparent, because a killed GSAP tween left its inline opacity behind.
+- **Round 8:** the pocket watch's time became a pure function of the wall clock and the stored take time, with a unit test. Many Takes were rebuilt inside their models. Findings: a shader field with a different name in three.js's physical material; transmission glass hiding transparent meshes; a stale opaque shader on a reused material; blood that rendered as dark lumps; and a phone-only stall caused by footprints landing off a 390 px screen.
+- **Round 9:** with the reference image now attached, the flying bat was redrawn from it. The lunge grows at a constant proportional rate, so the approach reads as a glide rather than a late rush.
+- **Round 10:** the scripted turn was replaced by a Bézier flight path. Wing beats are driven from JavaScript with one continuous phase, so fast day flapping slows into wide strokes without a jump. The whole catch got faster (2.49 s → 2.12 s). The e2e run then failed on a machine at 80–100 % CPU, including unrelated tests; Tanvir chose to push with typecheck, lint and unit tests passing and re-run e2e afterwards.
+
+### Nov 24: round 11, framing and physical layering
+
+- **Framing:** the product view measures each model's visible bounds and moves the camera until it fits. Models whose Take grows beyond their resting shape reserve that space from the start.
+- **Physical layering:** the envelope became separate meshes, so the letter is hidden by real occlusion. A clipping plane cuts the camera's print at its slot.
+- **The doll** was rebuilt from a reference image, measured in units of her height.
+- Screenshot review caught eyelids covering the eyes, a sliver in the envelope flap, overlapping footprints, a smoke ghost made of dots and a blood message too small to read.
+
+### Nov 25: rounds 12–13, scroll lag and parallel builds
+
+- **Scroll lag, found by reasoning about the compositor:** the fixed canvas redrew a frame *after* the browser had already scrolled the page on its own thread, so the objects floated. The canvas became a strip inside the scrolling document, slid to the scroll position each frame, so the browser carries it with the page. The darkness overlay moved above the canvas so objects dim with the page.
+- **Scatter-gather sub-agents:** the hourglass, sleigh and reindeer, oil lamp, jack-in-the-box, nutcracker and a talking board were built in parallel, plus the scarecrow, werewolf and graveyard skeletons.
+- **Removed products:** the cake, tin soldier and glass ornament, across ids, catalog, models, consequences, the API allowlist and tests.
+- **A phone-only failure traced by a probe:** the single grid column changed width by about a pixel because a card's content set its minimum width. `min-width: 0` fixed it.
+- **Round 13:** one shared size measure for every product (`gl/fit.ts`). Sub-agents rebuilt the candle and its smoke ghost, the instant camera and the telephone from reference images. The ghost photo became one shared drawing for the letter and the camera. The teddy's timing was *coupled* rather than tuned: the bear is cut a fixed time after the sword stroke appears, however late the overlay mounts. The talking board was removed.
+
+### Nov 26: rounds 14–17, the ending and cleanup
+
+- **Round 14:** the television replaced the radio. The doll, shoes, candle and teddy were rebuilt by sub-agents from reference images, and product sizes are remembered across reloads.
+- **Credits running low:** Tanvir asked to develop and push without browser testing. The agent kept typecheck, lint and unit tests as a gate before every push, because a failing CI build blocks the deploy.
+- **Rounds 15–17:** a different final scare was tried and rolled back with surgical restores from git history. The ending now goes from the last ghost to black, and to "Forgive me, Lord, for I have sinned." written in blood.
+- **Cleanup:** the agent wrote a throwaway script to walk the import graph from `main.tsx` and check every export, dependency and CSS class. It removed an unused `postprocessing` dependency, an orphaned component, six unused exports, an empty nginx route and about 80 dead CSS rules.
+- **Submission docs:** the architecture and tech-stack docs, three hand-written SVG diagrams and `.env.example` were written from the code itself (`package.json` files, Dockerfiles, nginx config, the CI workflow and the API routes).
+
+### Dec 1: final documentation
+
+The README was reorganised and the `.kiro/` folder was given a guide for judges.

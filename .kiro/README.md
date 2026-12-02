@@ -1,167 +1,112 @@
-# .kiro/ — How This Project Used Kiro
+# `.kiro/`: how Re:Claim was built with Kiro
 
-> **For Kiroween 2026 judges:** This folder shows how Re:Claim was built entirely with Kiro IDE from Nov 15 to Dec 1, 2026.
+> **For Kiroween 2026 judges:** this folder holds the specs, steering and hooks that guided Re:Claim, built entirely in Kiro IDE between Nov 15 and Dec 1, 2026. The full write-up is in [docs/KIRO_USAGE.md](../docs/KIRO_USAGE.md).
 
-## Quick Navigation
+## Where to start
 
-| File/Folder | What It Contains |
-|-------------|------------------|
-| `specs/reclaim/` | 30 requirements, design architecture, 79 tasks, complete story |
-| `steering/` | Hackathon rules, design direction, code conventions |
-| `hooks/` | Auto-run property tests, asset license checks |
-| `../docs/KIRO_USAGE.md` | Full development log with 17 feedback rounds |
+| If you have… | Read |
+|---|---|
+| 5 minutes | [`specs/reclaim/STORY.md`](specs/reclaim/STORY.md): the story and design philosophy |
+| 10 minutes | [`docs/KIRO_USAGE.md`](../docs/KIRO_USAGE.md): how each Kiro feature was used, with concrete findings |
+| Longer | [`specs/reclaim/requirements.md`](specs/reclaim/requirements.md), [`design.md`](specs/reclaim/design.md) and [`tasks.md`](specs/reclaim/tasks.md) |
+| A terminal | `docker compose up --build` from the repo root, then open <http://localhost:8080> |
 
-## Compliance
-
-✅ **Working software:** Fully playable Christmas horror shop  
-✅ **Uses Kiro:** Spec-driven development, steering docs, property testing, sub-agents  
-✅ **Contains `/.kiro`:** You're reading it  
-
-## What We Built With Kiro
-
-**Nov 15, 2026** — Project kickoff in Kiro IDE
-- Spec writing: 30 EARS requirements from verbal description
-- Architecture: Pure reducer + Director pattern for testable story
-- Quality gate: Approve one product before building 23 more
-
-**Nov 16-26, 2026** — 17 feedback rounds
-- Property-based testing caught: -0 serialization bug, 55% coverage gap, API validation flaw
-- Screenshot review: Agent looked at images, found layout bugs humans missed
-- Sub-agents: Parallel product builds (scatter-gather pattern)
-- e2e testing: Found 3 real bugs (Consequence queue, router race, stale React state)
-
-**Nov 26-Dec 1, 2026** — Polish and submission
-- Cleanup: Removed all unused code
-- Documentation: Architecture diagrams, tech stack, submission guide
-- Story: Added `.kiro/specs/reclaim/STORY.md` for judges
-
-## Key Kiro Features Used
-
-### 1. Spec-Driven Development
-
-**Files:** `specs/reclaim/requirements.md`, `design.md`, `tasks.md`
-
-The agent transformed Tanvir's vision into 30 testable requirements, then designed the architecture and broke it into 79 tasks with a quality gate at task 4.5.
-
-**Result:** No wasted work. Built pocket watch first, got approval, then used the pipeline for 23 more products.
-
-### 2. Steering Docs
-
-**Files:** `steering/hackathon-rules.md`, `design-direction.md`, `code-conventions.md`
-
-Always-active rules kept the project compliant and consistent across 17 feedback rounds.
-
-**Example:** "Every horror effect must have a reason tied to the object" prevented random jump scares.
-
-### 3. Property-Based Testing
-
-**Files:** `hooks/core-property-tests.json`, `../web/tests/`
-
-Vitest + fast-check verified core logic with random inputs.
-
-**Findings:**
-- Coverage test: Only 55% of runs reached haunted state → rewrote generator
-- Persistence: `-0` rotation became `0` after JSON → added normalization
-- API: Fastify silently stripped unknown fields → switched to reject mode
-
-### 4. Sub-Agents (Scatter-Gather)
-
-**Used in:** Rounds 12-14
-
-Three sub-agents built 6 new products in parallel from a shared brief while the main agent did integration work.
-
-**Products:** hourglass, sleigh, oil lamp, jack-in-the-box, nutcracker, haunted backgrounds
-
-### 5. Screenshot Review
-
-**Used in:** Every feedback round
-
-The agent drove Playwright to capture screenshots, then looked at the images itself to find visual bugs.
-
-**Caught:** Bat legs reading as rabbit ears, pumpkin face buried in geometry, scare elements too small to see
-
-## Development Timeline
-
-```
-Nov 15: Requirements, design, tasks
-Nov 16: Quality gate (pocket watch approval)
-Nov 21: Realism round (code-only textures, ruined street)
-Nov 22: Take scares for every product
-Nov 23-24: Bat refinement (3 rounds, reference images)
-Nov 25: Scroll lag fix, parallel sub-agent builds
-Nov 26: Cleanup, final ending, submission docs
-Dec 1: README optimization, .kiro/ update
-```
-
-## What Made This Work
-
-**Iterative feedback:** 17 rounds with concrete feedback, visual references, and screenshot verification
-
-**Quality gates:** Approve milestones before proceeding (task 4.5, screenshot reviews)
-
-**Property testing:** Random inputs exposed edge cases manual tests missed
-
-**Sub-agents:** Parallel work for independent tasks
-
-**Steering docs:** Consistent rules across all feedback rounds
-
-**Screenshot review:** Visual verification caught layout bugs
-
-## Numbers
-
-- **30** requirements (EARS format)
-- **79** tasks across 12 groups
-- **24** live 3D products (code-generated)
-- **17** feedback rounds (Nov 16-26)
-- **62** unit and property tests
-- **7** API tests
-- **12** e2e tests (desktop, phone, reduced motion)
-- **0** image files (all textures, photos, scenery in code)
-- **3** sub-agents used (scatter-gather)
-- **1** quality gate (task 4.5)
-
-## For Judges: Where to Start
-
-1. **Read the story:** `specs/reclaim/STORY.md` (5 min)
-2. **Run the app:** `docker compose up --build` (see `../README.md`)
-3. **Check the specs:** `specs/reclaim/requirements.md` (30 requirements)
-4. **See the work log:** `../docs/KIRO_USAGE.md` (full dev history)
-
-## Rules Compliance
-
-| Kiroween 2026 Rule | Status | Evidence |
-|--------------------|--------|----------|
-| Working software | ✅ | Runs on http://localhost:8080 |
-| Uses Kiro | ✅ | Specs, steering, hooks, sub-agents |
-| Contains `/.kiro` | ✅ | This folder |
-| All code during Submission Period | ✅ | Oct 30 - Dec 4, 2026 |
-| LICENSE file | ✅ | MIT at repo root |
-| No secrets committed | ✅ | `.env.example` only |
-| Assets licensed | ✅ | OFL fonts in `ASSETS.md` |
-| English docs | ✅ | All docs in English |
-
-## Project Structure
+## What is in this folder
 
 ```
 .kiro/
-├── README.md                    # This file (for judges)
+├── README.md                        This guide
 ├── specs/reclaim/
-│   ├── requirements.md         # 30 EARS requirements
-│   ├── design.md               # Architecture and state design
-│   ├── tasks.md                # 79 tasks with status
-│   └── STORY.md                # Complete narrative
-├── steering/
-│   ├── hackathon-rules.md      # Kiroween 2026 rules
-│   ├── design-direction.md     # Palettes, composition
-│   └── code-conventions.md     # TypeScript, React
+│   ├── requirements.md              30 requirements with EARS-style acceptance criteria
+│   ├── design.md                    Architecture, state design and the property-test plan
+│   ├── tasks.md                     79 tasks in 12 groups, with their status
+│   └── STORY.md                     The story and design philosophy
+├── steering/                        Always included in every agent session
+│   ├── hackathon-rules.md           Kiroween 2026 compliance and Costume Contest goals
+│   ├── design-direction.md          Palettes, composition and craft rules
+│   └── code-conventions.md          TypeScript, React, 3D, testing and privacy rules
 └── hooks/
-    ├── core-property-tests.json  # Auto-run tests on save
-    ├── assets-license-guard.json # Asset license reminders
-    └── kiro-usage-log.json       # Usage logging
+    ├── core-property-tests.json     PostFileSave: runs the story property tests
+    ├── assets-license-guard.json    PostFileCreate: asks for an ASSETS.md entry
+    └── kiro-usage-log.json          PostTaskExec: prompts a usage-log entry
 ```
 
----
+## Kiro features used
 
-**Last updated:** 2026-12-01  
-**Kiro IDE version:** 2026.11  
-**Category:** Kiroween 2026 Costume Contest
+### 1. Spec-driven development
+
+The agent turned Tanvir's written plan, a mockup board and chat decisions into **30 requirements**, then designed the architecture and broke it into **79 tasks**, all before any code.
+
+- The spec was **revised three times** as the concept evolved. The reveal trigger went from an offer notification, to a hiding ghost, to a flying bat. Product photos became live 3D objects.
+- The design defined a **pure reducer** for the story and a separate **Director** for timing, so the story's rules can be property-tested without animations.
+- A **quality gate** (task 4.5) required approval of the first live object, the pocket watch, before the pipeline was used for the other 23.
+
+### 2. Steering docs
+
+Three always-on files kept every change consistent across 17 feedback rounds. Two examples:
+
+- *"Each horror effect must have a reason tied to the object or the story. No random jump scares."* Every product's Take is tied to what the object is, and there is exactly one jump scare.
+- *One request, one change.* When a different ending was tried and rolled back, only the named pieces were restored from git history.
+
+### 3. Property-based testing
+
+Vitest and fast-check test the story reducer, the Director's flash limiter and Stage scheduler, the footprint path and the API allowlist. They caught three issues that unit tests missed:
+
+- **Coverage gap:** only **55 of 1,000** generated runs reached the haunted state, so the generator was rewritten to reach every phase.
+- **Persistence:** a `-0` rotation became `0` after a JSON round trip; the reducer now normalises it.
+- **API validation:** Fastify silently stripped unknown fields; they are now rejected.
+
+### 4. Agent hooks
+
+Three hooks: story property tests run whenever core files are saved, a licence reminder fires when an asset is added, and a usage-log prompt follows each spec task.
+
+### 5. Sub-agents
+
+- **Scatter-gather (rounds 12–14):** four sub-agents built new products and background scenery in parallel from a shared written brief, while the main agent integrated and reviewed the results.
+- **Pollers:** read-only sub-agents watched long Playwright runs while the main shell was busy.
+
+### 6. Screenshot and measurement review
+
+The agent drove Playwright to capture the shop and every Take, then reviewed the images itself. It also measured the live page frame by frame. This caught bat legs reading as rabbit ears, a pumpkin face buried in the geometry, footprints walking the wrong way, and a lunge that began before the screen was fully dark.
+
+**Not used:** custom agents, MCP, Kiro powers, Kiro CLI, Web or Crew.
+
+## Timeline
+
+| Date | Work |
+|---|---|
+| Nov 15 | Rules research, requirements, design, tasks; project setup |
+| Nov 16 | Tasks 3–12 in one long session; quality gate; hooks created |
+| Nov 21 | Realism round: code-only textures, the ruined street |
+| Nov 22 | A Take for every product, inside the object itself |
+| Nov 23–24 | Bat refinement from measurements and reference images |
+| Nov 25 | Scroll-lag fix; parallel sub-agent builds |
+| Nov 26 | Final ending, cleanup of unused code, submission docs |
+| Dec 1 | README and documentation pass |
+
+## In numbers
+
+| | |
+|---|---|
+| Requirements | 30 |
+| Tasks | 79 in 12 groups |
+| Feedback rounds | 17 |
+| Live 3D products | 24, all generated in code |
+| Web unit and property tests | 62 |
+| API tests | 7 |
+| Playwright tests | 18, run on desktop, a 390 px phone and reduced motion |
+| Image, model or audio files in the app | 0 |
+
+## Rules compliance
+
+| Kiroween 2026 requirement | Status | Evidence |
+|---|---|---|
+| Working app built with Kiro | ✅ | Kiro IDE: specs, steering, hooks, sub-agents |
+| `/.kiro` at the repo root, not in `.gitignore` | ✅ | This folder; see the note at the top of `.gitignore` |
+| New project, started during the Submission Period | ✅ | Started Nov 15, 2026 (the period opened Oct 30) |
+| Pre-existing code disclosed | ✅ | None beyond open-source libraries; see the README |
+| Open-source licence detected by GitHub | ✅ | MIT `LICENSE` at the root |
+| No secrets in the repository | ✅ | `.env.example` with placeholders only |
+| Third-party assets licensed and listed | ✅ | OFL fonts in `ASSETS.md`; everything else is made in code |
+| Everything in English | ✅ | All docs and UI text |
+| App free for judges until Jan 29, 2027 | ⏳ | Deployed on AWS EC2; keep it running until judging ends |
