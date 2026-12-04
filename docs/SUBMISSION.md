@@ -28,6 +28,7 @@ A Christmas shop that sells what the war left behind, and shows you the tricks i
 | Live app | <https://reclaim.qleam.com> |
 | Demo video (YouTube, under 3 minutes) | <https://www.youtube.com/watch?v=T6o12X2S0S0> |
 | Devpost submission | <https://devpost.com/software/re-claim-otx7bi> |
+| Blog post (Bonus Prize) | <https://dev.to/tanvir4hmed/reclaim-bringing-halloween-home-for-christmas-with-kiro-4c2d> |
 
 ---
 
@@ -150,5 +151,6 @@ No account or login is needed.
 - [x] Demo video: under 3 minutes, public on YouTube, shows the app running, no copyrighted music: <https://www.youtube.com/watch?v=T6o12X2S0S0>
 - [ ] Text above pasted into the form, with the live URL and video links filled in
 - [ ] Kiro write-up pasted from `docs/KIRO_USAGE.md`
-- [ ] Optional bonus posts: Bonus Blog and Social Blitz (`#KiroweenHackathon26`), with their URLs
+- [x] **Bonus Blog Prize:** <https://dev.to/tanvir4hmed/reclaim-bringing-halloween-home-for-christmas-with-kiro-4c2d>
+- [ ] Social Blitz (`#KiroweenHackathon26`) - optional
 - [ ] Submitted before **Dec 4, 2026, 2:00 PM PT**

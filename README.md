@@ -40,6 +40,7 @@ A Christmas shop that turns into an interactive haunting. Every object you take 
 | Live app | <https://reclaim.qleam.com> |
 | Demo video (YouTube) | <https://www.youtube.com/watch?v=T6o12X2S0S0> |
 | Devpost | <https://devpost.com/software/re-claim-otx7bi> |
+| Blog post | <https://dev.to/tanvir4hmed/reclaim-bringing-halloween-home-for-christmas-with-kiro-4c2d> |
 
 ---
 
@@ -176,7 +177,8 @@ The project was built entirely by Kiro, guided by our prompts and creative direc
 **Not used:** MCP, Kiro Powers, custom agents, a Kiro Crew app.
 
 Specs: `.kiro/specs/reclaim` · Steering: `.kiro/steering` · Hooks: `.kiro/hooks`
-Full development log: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md)
+
+**Read more:** [Blog post: Building Re:Claim with Kiro](https://dev.to/tanvir4hmed/reclaim-bringing-halloween-home-for-christmas-with-kiro-4c2d) · Full development log: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md)
 
 ---
 
