@@ -71,6 +71,12 @@ The agent drove Playwright to capture the shop and every Take, then reviewed the
 
 **Not used:** custom agents, MCP, Kiro powers, Kiro CLI, Web or Crew.
 
+**Links:**
+- Live app: <https://reclaim.qleam.com>
+- Demo video: <https://www.youtube.com/watch?v=T6o12X2S0S0>
+- Devpost: <https://devpost.com/software/re-claim-otx7bi>
+- Blog post: <https://dev.to/tanvir4hmed/reclaim-bringing-halloween-home-for-christmas-with-kiro-4c2d>
+
 ## Timeline
 
 | Date | Work |
