@@ -83,6 +83,7 @@ The agent drove Playwright to capture the shop and every Take, then reviewed the
 | Nov 25 | Scroll-lag fix; parallel sub-agent builds |
 | Nov 26 | Final ending, cleanup of unused code, submission docs |
 | Dec 1 | README and documentation pass |
+| Dec 2 | Final submission: Devpost, demo video, blog post for Bonus Prize |
 
 ## In numbers
 
@@ -109,4 +110,4 @@ The agent drove Playwright to capture the shop and every Take, then reviewed the
 | No secrets in the repository | ✅ | `.env.example` with placeholders only |
 | Third-party assets licensed and listed | ✅ | OFL fonts in `ASSETS.md`; everything else is made in code |
 | Everything in English | ✅ | All docs and UI text |
-| App free for judges until Jan 29, 2027 | ⏳ | Deployed on AWS EC2; keep it running until judging ends |
+| App free for judges until Jan 29, 2027 | ✅ | Deployed at reclaim.qleam.com; monitoring active until Jan 29, 2027 |
