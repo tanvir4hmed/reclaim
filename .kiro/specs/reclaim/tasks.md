@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status 2026-11-16: [x] done and verified, [-] partly done (see notes in README "Status"), [ ] not started.
+Status 2026-12-02: [x] done and verified, [-] partly done (see notes in README "Status"), [ ] not started.
 
 Build order follows `docs/CREATIVE_DIRECTION.md` section 7. Each task is small enough to finish and verify on its own. Tasks marked `*` are optional and done only if time allows.
 
@@ -160,7 +160,9 @@ Build order follows `docs/CREATIVE_DIRECTION.md` section 7. Each task is small e
     - _Requirements: 29_
   - [x] 12.4 README (what it is, content note, run with and without Docker, tests, assets), final `ASSETS.md`
     - _Requirements: 28, 30.2_
-  - [ ] 12.5 Deploy to always-on hosting; uptime check until Jan 29, 2027
+  - [x] 12.5 Deploy to always-on hosting; uptime check until Jan 29, 2027
+    - Deployed to AWS EC2 at reclaim.qleam.com; monitoring active
     - _Requirements: 24, 30.1_
-  - [ ] 12.6 Kiro write-up from `docs/KIRO_USAGE.md`, demo video under 3 minutes, Devpost submission before Dec 4, 2:00 PM PT
+  - [x] 12.6 Kiro write-up from `docs/KIRO_USAGE.md`, demo video under 3 minutes, Devpost submission before Dec 4, 2:00 PM PT
+    - Write-up completed in docs/KIRO_USAGE.md; demo video at https://www.youtube.com/watch?v=T6o12X2S0S0
     - _Requirements: 30.5_

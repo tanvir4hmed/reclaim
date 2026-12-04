@@ -25,8 +25,8 @@ A Christmas shop that sells what the war left behind, and shows you the tricks i
 | | |
 |---|---|
 | Public repository | <https://github.com/tanvir4hmed/reclaim> |
-| Live app | _add the deployed URL_ |
-| Demo video (YouTube, under 3 minutes) | _add the URL_ |
+| Live app | <https://reclaim.qleam.com> |
+| Demo video (YouTube, under 3 minutes) | <https://www.youtube.com/watch?v=T6o12X2S0S0> |
 
 ---
 
@@ -144,9 +144,9 @@ No account or login is needed.
 - [x] Everything in English
 
 ### Devpost form
-- [ ] Category: **Costume Contest**
-- [ ] Live app URL, free and open until **Jan 29, 2027**
-- [ ] Demo video: under 3 minutes, public on YouTube, shows the app running, no copyrighted music
+- [x] Category: **Costume Contest**
+- [x] Live app URL, free and open until **Jan 29, 2027**: <https://reclaim.qleam.com>
+- [x] Demo video: under 3 minutes, public on YouTube, shows the app running, no copyrighted music: <https://www.youtube.com/watch?v=T6o12X2S0S0>
 - [ ] Text above pasted into the form, with the live URL and video links filled in
 - [ ] Kiro write-up pasted from `docs/KIRO_USAGE.md`
 - [ ] Optional bonus posts: Bonus Blog and Social Blitz (`#KiroweenHackathon26`), with their URLs

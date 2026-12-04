@@ -17,7 +17,7 @@
 .kiro/
 ├── README.md                        This guide
 ├── specs/reclaim/
-│   ├── requirements.md              30 requirements with EARS-style acceptance criteria
+│   ├── requirements.md              40 requirements with EARS-style acceptance criteria
 │   ├── design.md                    Architecture, state design and the property-test plan
 │   ├── tasks.md                     79 tasks in 12 groups, with their status
 │   └── STORY.md                     The story and design philosophy
@@ -35,7 +35,7 @@
 
 ### 1. Spec-driven development
 
-The agent turned Tanvir's written plan, a mockup board and chat decisions into **30 requirements**, then designed the architecture and broke it into **79 tasks**, all before any code.
+The agent turned Tanvir's written plan, a mockup board and chat decisions into **40 requirements**, then designed the architecture and broke it into **79 tasks**, all before any code.
 
 - The spec was **revised three times** as the concept evolved. The reveal trigger went from an offer notification, to a hiding ghost, to a flying bat. Product photos became live 3D objects.
 - The design defined a **pure reducer** for the story and a separate **Director** for timing, so the story's rules can be property-tested without animations.
@@ -88,7 +88,7 @@ The agent drove Playwright to capture the shop and every Take, then reviewed the
 
 | | |
 |---|---|
-| Requirements | 30 |
+| Requirements | 40 |
 | Tasks | 79 in 12 groups |
 | Feedback rounds | 17 |
 | Live 3D products | 24, all generated in code |

@@ -22,7 +22,7 @@ This document is the project's Kiro write-up. The first part follows the topics 
 | Kiro feature | Used | Where | What it changed |
 |---|---|---|---|
 | **Kiro IDE** | ✅ | The whole project | Research, specs, code, tests, review and docs in one place |
-| **Specs** | ✅ | `.kiro/specs/reclaim/` | 30 requirements, a design and 79 tasks before any code; revised three times as the concept changed |
+| **Specs** | ✅ | `.kiro/specs/reclaim/` | 40 requirements, a design and 79 tasks before any code; revised three times as the concept changed |
 | **Steering** | ✅ | `.kiro/steering/` (3 files) | Rules, design direction and code conventions held steady across 17 feedback rounds |
 | **Hooks** | ✅ | `.kiro/hooks/` (3 files) | Property tests on save, licence reminders for assets, usage-log prompts |
 | **Property-based testing** | ✅ | `web/tests/core`, `web/tests/director`, `api/src` | Found a coverage gap, a `-0` persistence bug and an API validator that silently accepted bad input |
@@ -32,7 +32,7 @@ This document is the project's Kiro write-up. The first part follows the topics 
 | Kiro powers | ❌ | — | Not used |
 | Kiro CLI, Web, Crew | ❌ | — | Only the IDE was used |
 
-**Numbers:** 30 requirements · 79 tasks · 17 feedback rounds · 24 live 3D products · 62 web unit and property tests · 7 API tests · 18 Playwright tests on three device profiles · 0 image, model or audio files in the app.
+**Numbers:** 40 requirements · 79 tasks · 17 feedback rounds · 24 live 3D products · 62 web unit and property tests · 7 API tests · 18 Playwright tests on three device profiles · 0 image, model or audio files in the app.
 
 ---
 
@@ -50,7 +50,7 @@ Kiro CLI, Kiro Web and Kiro Crew were not used, so we cannot compare them from e
 
 | File | What it holds |
 |---|---|
-| [`requirements.md`](../.kiro/specs/reclaim/requirements.md) | 30 requirements with EARS-style acceptance criteria, drafted by the agent from Tanvir's written plan, a mockup board and chat decisions |
+| [`requirements.md`](../.kiro/specs/reclaim/requirements.md) | 40 requirements with EARS-style acceptance criteria, drafted by the agent from Tanvir's written plan, a mockup board and chat decisions |
 | [`design.md`](../.kiro/specs/reclaim/design.md) | The architecture: layer stack, a pure reducer as the testable story core, a Director for timing and light, a shared decay shader, and a property-test plan mapped to requirement numbers |
 | [`tasks.md`](../.kiro/specs/reclaim/tasks.md) | 79 tasks in 12 groups, each linked to requirements, with a **quality gate** (task 4.5): Tanvir approved the first live object before the pipeline was used for the rest |
 | [`STORY.md`](../.kiro/specs/reclaim/STORY.md) | The narrative and design philosophy |

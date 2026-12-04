@@ -37,8 +37,8 @@ A Christmas shop that turns into an interactive haunting. Every object you take 
 
 | | |
 |---|---|
-| Live app | TBD |
-| Demo video (YouTube) | TBD |
+| Live app | <https://reclaim.qleam.com> |
+| Demo video (YouTube) | <https://www.youtube.com/watch?v=T6o12X2S0S0> |
 | Devpost | TBD |
 
 ---
