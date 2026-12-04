@@ -27,6 +27,7 @@ A Christmas shop that sells what the war left behind, and shows you the tricks i
 | Public repository | <https://github.com/tanvir4hmed/reclaim> |
 | Live app | <https://reclaim.qleam.com> |
 | Demo video (YouTube, under 3 minutes) | <https://www.youtube.com/watch?v=T6o12X2S0S0> |
+| Devpost submission | <https://devpost.com/software/re-claim-otx7bi> |
 
 ---
 
